@@ -13,94 +13,141 @@
   <link rel="stylesheet" href="css/map.css">
 </head>
 <body>
-  <div class="page">
-    <header class="topbar">
+  <header class="topbar">
+    <div class="topbar__inner">
       <a class="topbar__brand" href="index.html">外場新人 RPG 訓練場</a>
-      <nav class="topbar__nav" aria-label="主選單">
-        <a href="index.html" aria-current="page">訓練場</a>
-        <a href="about.html">關於季風沙丘</a>
-      </nav>
-    </header>
-    <main>
-      <section class="hero">
-        <div>
-          <span class="eyebrow">桃園・大園</span>
-          <h1>在海風與沙丘之間，<br>練習好好招待每一位客人</h1>
-          <p class="hero__lead">外場新人 RPG 訓練場，用一關一關的情境演練，陪你把應對客人的每個細節練得自然又安心。</p>
-          <div class="hero__actions">
-            <a class="btn" href="#quests">開始演練</a>
-            <a class="btn btn--ghost" href="about.html">認識季風沙丘</a>
+      <div class="topbar__right">
+        <nav class="topbar__nav" aria-label="主選單">
+          <a href="index.html" aria-current="page">訓練場</a>
+          <a href="about.html">關於季風沙丘</a>
+        </nav>
+        <a class="btn btn--sm topbar__cta" href="#quests">開始演練</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero__grid">
+          <div>
+            <span class="eyebrow">桃園・大園</span>
+            <h1>在海風與沙丘之間，<br>練習好好招待每一位客人</h1>
+            <p class="hero__lead">外場新人 RPG 訓練場，用一關一關的情境演練，陪你把應對客人的每個細節練得自然又安心。</p>
+            <div class="hero__actions">
+              <a class="btn" href="#quests">開始演練</a>
+              <a class="btn btn--ghost" href="about.html">認識季風沙丘</a>
+            </div>
           </div>
-        </div>
-        <div class="hero__art">
-          <svg viewBox="0 0 400 300" role="img" aria-label="海風、風車與沙丘的插畫" xmlns="http://www.w3.org/2000/svg">
-          <rect width="400" height="300" fill="var(--accent-soft)"/>
-          <circle cx="306" cy="78" r="32" fill="var(--sun)"/>
-          <path d="M0 176 Q50 168 100 176 T200 176 T300 176 T400 176 V232 H0Z" fill="var(--accent-line)"/>
-          <path d="M20 192 Q40 187 60 192 M150 200 Q170 195 190 200 M270 190 Q290 185 310 190" stroke="var(--card)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
-          <path d="M0 228 C60 204 120 214 190 232 S330 238 400 214 V300 H0Z" fill="var(--sand)"/>
-          <g>
+          <div class="hero__art">
+            <svg viewBox="0 0 400 300" role="img" aria-label="海風、風車與沙丘的插畫" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="var(--accent-soft)"/>
+            <circle cx="306" cy="78" r="32" fill="var(--sun)"/>
+            <path d="M0 176 Q50 168 100 176 T200 176 T300 176 T400 176 V232 H0Z" fill="var(--accent-line)"/>
+            <path d="M20 192 Q40 187 60 192 M150 200 Q170 195 190 200 M270 190 Q290 185 310 190" stroke="var(--card)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <path d="M0 228 C60 204 120 214 190 232 S330 238 400 214 V300 H0Z" fill="var(--sand)"/>
             <path d="M108 226 L112 108" stroke="var(--card)" stroke-width="4" stroke-linecap="round"/>
             <g class="turbine__blades" style="transform-origin:112px 106px">
               <path d="M112 106 L112 64 M112 106 L148 127 M112 106 L76 127" stroke="var(--card)" stroke-width="4" stroke-linecap="round"/>
               <circle cx="112" cy="106" r="5" fill="var(--card)"/>
             </g>
-          </g>
-          <g>
             <path d="M298 214 L300 150" stroke="var(--card)" stroke-width="3" stroke-linecap="round"/>
             <g class="turbine__blades turbine__blades--small" style="transform-origin:300px 148px">
               <path d="M300 148 L300 120 M300 148 L324 162 M300 148 L276 162" stroke="var(--card)" stroke-width="3" stroke-linecap="round"/>
               <circle cx="300" cy="148" r="3.5" fill="var(--card)"/>
             </g>
-          </g>
-          <path d="M0 262 C80 238 160 264 240 252 S360 244 400 258 V300 H0Z" fill="var(--sand-deep)"/>
-          <path d="M30 278 Q70 270 110 278 M220 280 Q270 270 320 280" stroke="var(--sand)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
-        </svg>
+            <path d="M0 262 C80 238 160 264 240 252 S360 244 400 258 V300 H0Z" fill="var(--sand-deep)"/>
+            <path d="M30 278 Q70 270 110 278 M220 280 Q270 270 320 280" stroke="var(--sand)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+          </svg>
+          </div>
         </div>
-      </section>
+        <div class="points">
+          <div class="point">
+            <span class="point__no">01</span>
+            <h3>一關一個情境</h3>
+            <p>面對真實會遇到的客人狀況，做出你的回應。</p>
+          </div>
+          <div class="point">
+            <span class="point__no">02</span>
+            <h3>即時看見反應</h3>
+            <p>每個選擇都會影響客人的滿意度與情緒。</p>
+          </div>
+          <div class="point">
+            <span class="point__no">03</span>
+            <h3>三項能力評分</h3>
+            <p>親切度、專業度、滿意度，通關還能拿星星。</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <section class="section" aria-labelledby="about-title">
+    <section class="band band--card" aria-labelledby="about-title">
+      <div class="wrap split">
         <div class="section__head">
           <span class="eyebrow">關於季風沙丘</span>
           <h2 id="about-title">草漯沙丘旁的一間海邊小店</h2>
           <p>季風沙丘位在桃園市大園區，緊鄰草漯沙丘與濱海觀景步道，是來這一帶散步看海時，很適合坐下來休息的地方。</p>
+          <p class="section__more"><a class="btn btn--ghost" href="about.html">看完整介紹</a></p>
         </div>
-        <div class="features">
-          <article class="feature">
+        <ul class="feature-list">
+          <li class="feature-row">
             <span class="feature__no">01</span>
-            <h3>沙丘與海風</h3>
-            <p>前方是沙丘、海灘與風車，沿著濱海觀景步道，一路走得到海邊。</p>
-          </article>
-          <article class="feature">
+            <div>
+              <h3>沙丘與海風</h3>
+              <p>前方是沙丘、海灘與風車，沿著濱海觀景步道，一路走得到海邊。</p>
+            </div>
+          </li>
+          <li class="feature-row">
             <span class="feature__no">02</span>
-            <h3>老宅工業風</h3>
-            <p>帶點粗獷的老宅空間，靠窗的座位看得到近在眼前的風車。</p>
-          </article>
-          <article class="feature">
+            <div>
+              <h3>老宅工業風</h3>
+              <p>帶點粗獷的老宅空間，靠窗的座位看得到近在眼前的風車。</p>
+            </div>
+          </li>
+          <li class="feature-row">
             <span class="feature__no">03</span>
-            <h3>冰品與早午餐</h3>
-            <p>霜淇淋刨冰、咖啡與早午餐，菜單會隨季節更換。</p>
-          </article>
-        </div>
-        <p class="section__more"><a class="btn btn--ghost" href="about.html">看完整介紹</a></p>
-      </section>
+            <div>
+              <h3>冰品與早午餐</h3>
+              <p>霜淇淋刨冰、咖啡與早午餐，菜單會隨季節更換。</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-      <section class="section" id="quests" aria-labelledby="quests-title">
-        <div class="section__head">
-          <span class="eyebrow">訓練場</span>
-          <h2 id="quests-title">選一個情境，開始練習</h2>
+    <section class="band" id="quests" aria-labelledby="quests-title">
+      <div class="wrap">
+        <div class="section__head section__head--row">
+          <div>
+            <span class="eyebrow">訓練場</span>
+            <h2 id="quests-title">選一個情境，開始練習</h2>
+          </div>
           <p>每一關都是一個真實會遇到的情境，做出選擇、看客人的反應，通關拿星星。</p>
         </div>
         <div id="map" aria-live="polite">
           <p class="notice">載入關卡中…</p>
         </div>
-      </section>
-    </main>
-    <footer class="site-footer">
-      <p>外場新人 RPG 訓練場</p>
-      <p>季風沙丘的介紹整理自公開的網路資料，營業時間與菜單請以店家公告為準。</p>
-    </footer>
-  </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer__grid">
+      <div>
+        <p class="footer__brand">外場新人 RPG 訓練場</p>
+        <p>用一關一關的情境演練，練出自然又穩定的待客力。</p>
+      </div>
+      <nav aria-label="頁尾選單">
+        <h2>瀏覽</h2>
+        <ul>
+          <li><a href="index.html#quests">訓練場</a></li>
+          <li><a href="about.html">關於季風沙丘</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>關於資料</h2>
+        <p>季風沙丘的介紹整理自公開的網路資料，營業時間與菜單請以店家公告為準。</p>
+      </div>
+    </div>
+  </footer>
   <script type="module" src="js/ui-map.js"></script>
 </body>
 </html>

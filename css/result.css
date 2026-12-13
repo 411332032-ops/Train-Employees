@@ -3,6 +3,15 @@
   display: grid;
   gap: 16px;
 }
+@media (min-width: 900px) {
+  .report {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .result-hero, .actions { grid-column: 1 / -1; }
+  .result-panel:not(.result-panel--review) { position: sticky; top: 24px; }
+}
 
 .result-hero,
 .result-panel {

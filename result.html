@@ -10,17 +10,39 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/result.css">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <div class="page">
-    <header class="topbar">
+  <header class="topbar">
+    <div class="topbar__inner">
       <a class="topbar__brand" href="index.html">外場新人 RPG 訓練場</a>
       <a class="btn btn--ghost btn--sm" href="index.html">← 回關卡地圖</a>
-    </header>
+    </div>
+  </header>
+  <div class="page">
     <main id="result" aria-live="polite">
       <p class="notice">計算成績中…</p>
     </main>
   </div>
+  <footer class="site-footer">
+    <div class="wrap footer__grid">
+      <div>
+        <p class="footer__brand">外場新人 RPG 訓練場</p>
+        <p>用一關一關的情境演練，練出自然又穩定的待客力。</p>
+      </div>
+      <nav aria-label="頁尾選單">
+        <h2>瀏覽</h2>
+        <ul>
+          <li><a href="index.html#quests">訓練場</a></li>
+          <li><a href="about.html">關於季風沙丘</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>關於資料</h2>
+        <p>季風沙丘的介紹整理自公開的網路資料，營業時間與菜單請以店家公告為準。</p>
+      </div>
+    </div>
+  </footer>
   <script type="module" src="js/ui-result.js"></script>
 </body>
 </html>

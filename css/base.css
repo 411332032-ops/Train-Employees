@@ -52,6 +52,8 @@ body {
   line-height: 1.65;
   letter-spacing: 0.01em;
   background: var(--bg);
+  display: flex;
+  flex-direction: column;
 }
 
 h1, h2, h3 {
@@ -60,24 +62,40 @@ h1, h2, h3 {
   font-weight: 700;
 }
 
-.page {
-  max-width: 720px;
+.wrap, .page {
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 16px 56px;
+  padding: 0 20px;
+}
+.page { padding-top: 24px; padding-bottom: 72px; flex: 1; width: 100%; }
+@media (min-width: 768px) {
+  .wrap, .page { padding-left: 40px; padding-right: 40px; }
+  .page { padding-top: 40px; padding-bottom: 96px; }
 }
 
-/* 頂部導覽列：左標題、右返回按鈕 */
+/* 頂部導覽列：橫跨整個螢幕 */
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 253, 249, 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+.topbar__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 16px 0;
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--line);
+  gap: 16px;
+  max-width: 1200px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 8px 20px;
+}
+@media (min-width: 768px) {
+  .topbar__inner { min-height: 76px; padding: 8px 40px; }
 }
 .topbar__brand {
-  margin: 0;
   font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 700;
@@ -85,10 +103,11 @@ h1, h2, h3 {
   color: var(--ink);
   text-decoration: none;
 }
-.topbar__nav { display: flex; gap: 6px; }
+.topbar__right { display: flex; align-items: center; gap: 8px; }
+.topbar__nav { display: flex; gap: 4px; }
 .topbar__nav a {
-  padding: 6px 14px;
-  font-size: 0.9rem;
+  padding: 8px 16px;
+  font-size: 0.95rem;
   font-weight: 500;
   color: var(--muted);
   text-decoration: none;
@@ -128,7 +147,9 @@ h1, h2, h3 {
 }
 .btn--ghost:hover { background: var(--sunken); border-color: var(--line-strong); }
 .btn--ghost:active { background: var(--sunken); }
-.btn--sm { padding: 7px 14px; font-size: 0.875rem; white-space: nowrap; }
+.btn--sm { padding: 8px 16px; font-size: 0.9rem; white-space: nowrap; }
+.btn--light { color: var(--accent-dark); background: #fff; }
+.btn--light:hover { background: var(--accent-soft); }
 
 .notice {
   max-width: 520px;
@@ -164,8 +185,10 @@ h1, h2, h3 {
   white-space: nowrap;
 }
 
-@media (max-width: 480px) {
-  .topbar { flex-wrap: wrap; }
-  .topbar__brand { font-size: 1.05rem; }
-  .topbar__nav a { padding: 6px 10px; }
+@media (max-width: 560px) {
+  .topbar__brand { font-size: 1rem; }
+  .topbar__nav a { padding: 6px 10px; font-size: 0.85rem; }
+  .topbar__cta { display: none; }
 }
+
+h1, h2, h3 { text-wrap: balance; }

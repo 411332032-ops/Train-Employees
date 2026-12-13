@@ -1,29 +1,25 @@
-.back-link {
-  display: inline-block;
-  margin-bottom: 16px;
-  color: var(--muted);
-  text-decoration: none;
-  font-weight: 700;
-}
-.back-link:hover { color: var(--accent-dark); }
-
+/* 結算頁：英雄卡、能力條、對話復盤時間軸各自是一張獨立卡片 */
 .report {
-  max-width: 720px;
-  margin: 0 auto;
-  overflow: hidden;
+  display: grid;
+  gap: 16px;
+}
+
+.result-hero,
+.result-panel {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
 
+/* 總分英雄卡片 */
 .result-hero {
-  padding: 40px 24px 32px;
+  padding: 32px 24px 28px;
   text-align: center;
 }
 
 .result__kicker {
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--muted);
@@ -31,10 +27,28 @@
 
 .result__scoreline {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 10px 24px;
+  gap: 14px;
+}
+
+.level-badge {
+  display: grid;
+  place-content: center;
+  width: 88px;
+  height: 88px;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border: 2px solid var(--accent-line);
+  border-radius: 50%;
+}
+.level-badge small {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
 .result__score {
@@ -53,47 +67,33 @@
   color: var(--muted);
 }
 
-.result__badge {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.level-badge {
-  padding: 6px 12px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--accent-dark);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-line);
-  border-radius: var(--radius-pill);
-  white-space: nowrap;
-}
-
 .result__title {
-  margin: 0;
-  font-size: 1rem;
+  margin: 14px 0 0;
+  font-size: 1.1rem;
+  font-weight: 700;
   color: var(--ink);
 }
 
 .result__summary {
   max-width: 46ch;
-  margin: 16px auto 0;
-  font-size: 1.05rem;
+  margin: 10px auto 0;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--muted);
 }
 
 .result__meta {
-  margin: 10px 0 0;
+  display: inline-block;
+  margin: 16px 0 0;
+  padding: 3px 12px;
   font-size: 0.8rem;
-  color: var(--muted);
+  font-weight: 700;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border-radius: var(--radius-pill);
 }
 
-.result-panel {
-  padding: 24px;
-  border-top: 1px solid var(--line);
-}
+.result-panel { padding: 24px; }
 
 .result-panel h2 {
   margin: 0 0 4px;
@@ -106,6 +106,7 @@
   color: var(--muted);
 }
 
+/* 能力指標：水平細長進度條 */
 .bars {
   display: grid;
   gap: 16px;
@@ -122,16 +123,15 @@
 }
 
 .bar__value {
-  font-weight: 400;
-  color: var(--muted);
+  font-weight: 700;
+  color: var(--accent-dark);
   font-variant-numeric: tabular-nums;
 }
 
 .bar__track {
-  height: 12px;
+  height: 8px;
   overflow: hidden;
   background: var(--sunken);
-  border: 1px solid var(--line);
   border-radius: var(--radius-pill);
 }
 
@@ -149,6 +149,7 @@
   color: var(--muted);
 }
 
+/* 對話復盤：垂直時間軸 */
 .timeline {
   margin: 0;
   padding: 0;
@@ -156,13 +157,22 @@
 }
 
 .timeline__item {
+  position: relative;
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr);
-  gap: 12px;
+  gap: 14px;
   padding: 14px 0;
-  border-bottom: 1px solid var(--line);
 }
-.timeline__item:last-child { border-bottom: 0; }
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  top: 46px;
+  bottom: -14px;
+  left: 15px;
+  width: 2px;
+  background: var(--line);
+}
+.timeline__item:last-child::before { display: none; }
 
 .timeline__marker {
   position: relative;
@@ -175,19 +185,19 @@
   font-weight: 700;
   color: var(--muted);
   background: var(--sunken);
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: 50%;
 }
 
 .timeline__item--good .timeline__marker {
   color: var(--good-text);
   background: var(--good-soft);
-  border-color: var(--good-line);
+  border-color: var(--good);
 }
 .timeline__item--bad .timeline__marker {
   color: var(--bad-text);
   background: var(--bad-soft);
-  border-color: var(--bad-line);
+  border-color: var(--bad);
 }
 
 .timeline__body { min-width: 0; padding: 2px 0; }
@@ -201,8 +211,8 @@
 }
 
 .timeline__label {
-  padding: 2px 8px;
-  font-size: 0.7rem;
+  padding: 2px 10px;
+  font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.6;
   border: 1px solid transparent;
@@ -276,7 +286,7 @@
 }
 
 .timeline__delta {
-  padding: 2px 8px;
+  padding: 2px 10px;
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--ink);
@@ -294,9 +304,13 @@
   line-height: 1.6;
 }
 
+/* 點評文字：燕麥暖灰提示框 */
 .timeline__explanation {
   margin: 0;
+  padding: 12px 14px;
   line-height: 1.7;
+  background: var(--sunken);
+  border-radius: var(--radius-sm);
 }
 
 .timeline__sop {
@@ -305,7 +319,7 @@
   border-top: 1px dashed var(--line);
 }
 .timeline__sop summary {
-  padding: 8px 10px;
+  padding: 8px 12px;
   font-size: 0.8rem;
   color: var(--accent-dark);
   background: var(--accent-soft);
@@ -316,7 +330,7 @@
 .timeline__sop-body {
   max-height: 240px;
   margin: 8px 0 0;
-  padding: 10px;
+  padding: 10px 12px;
   overflow: auto;
   font-family: inherit;
   font-size: 0.85rem;
@@ -324,7 +338,6 @@
   white-space: pre-wrap;
   word-break: break-word;
   background: var(--sunken);
-  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
 }
 .timeline__sop-source {
@@ -344,70 +357,5 @@
   flex-wrap: wrap;
   gap: 10px;
   justify-content: center;
-  padding: 20px 24px 24px;
-  border-top: 1px solid var(--line);
-}
-
-/* === 現代極簡 RPG 訓練場覆蓋樣式 === */
-:root {
-  --bg: #F8FAFC;
-  --card: #FFFFFF;
-  --text: #1E293B;
-  --muted: #64748B;
-  --primary: #EA580C; /* 餐飲溫暖橘，若喜歡科技藍可改 #2563EB */
-  --border: #E2E8F0;
-  /* 結算頁狀態色（style.css 會覆寫成暖色） */
-  --accent-line: #fed7aa;
-  --good-soft: #f0fdf4;
-  --good-line: #bbf7d0;
-  --bad-soft: #fef2f2;
-  --bad-line: #fecaca;
-}
-
-body {
-  background-color: var(--bg) !important;
-  color: var(--text) !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif !important;
-  line-height: 1.6;
-  margin: 0;
-  padding: 24px 16px;
-}
-
-/* 讓所有主要區塊自動變成乾淨的白底浮動卡片 */
-main, .container, .card, .result-box, section {
-  background: var(--card) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: 16px !important;
-  box-shadow: var(--shadow) !important;
-  padding: 24px !important;
-  max-width: 680px;
-  margin: 0 auto 20px auto;
-}
-
-/* 標題與次要文字層次 */
-h1, h2, h3 { color: var(--ink) !important; font-weight: 700; margin-top: 0; }
-p, li { color: var(--muted); }
-
-/* 統一按鈕樣式（去掉厚重陰影與粗黑框） */
-button, .btn, a.button {
-  background: var(--primary) !important;
-  color: #FFFFFF !important;
-  border: none !important;
-  border-radius: 10px !important;
-  padding: 10px 20px !important;
-  font-weight: 600;
-  cursor: pointer;
-  transition: opacity 0.2s;
-  text-decoration: none;
-  display: inline-block;
-}
-button:hover, .btn:hover { opacity: 0.9; }
-
-/* 進度條 / 怒氣條極簡化 */
-progress, .progress-bar {
-  height: 10px !important;
-  border-radius: 999px !important;
-  overflow: hidden;
-  background: var(--sunken) !important;
-  border: none !important;
+  padding: 4px 0;
 }

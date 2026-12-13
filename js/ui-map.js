@@ -25,7 +25,10 @@ function renderCard(item, index) {
     card.classList.add(error ? 'card--error' : 'card--disabled')
   }
 
-  card.append(el('span', 'card__level', `第 ${index + 1} 關`))
+  const tags = el('div', 'card__meta')
+  tags.append(el('span', 'card__level', `第 ${index + 1} 關`))
+  if (meta.tag) tags.append(el('span', 'card__tag', meta.tag))
+  card.append(tags)
 
   const faces = el('div', 'card__faces')
   faces.append(el('span', 'card__icon', meta.icon))
@@ -35,14 +38,14 @@ function renderCard(item, index) {
   faces.append(customer)
   card.append(faces)
 
-  card.append(el('h2', 'card__title', meta.title), el('p', 'card__tag', meta.tag))
+  card.append(el('h2', 'card__title', meta.title))
 
   if (playable) {
     const stars = getBestStars(meta.id)
     const starsEl = el('p', 'card__stars', starsText(stars))
     starsEl.setAttribute('role', 'img')
     starsEl.setAttribute('aria-label', `最佳成績 ${stars} 顆星`)
-    card.append(starsEl)
+    card.append(starsEl, el('span', 'btn card__cta', '開始演練'))
   } else if (error) {
     card.append(el('p', 'card__status', `情境檔有問題：${error}`))
   } else {

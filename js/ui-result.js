@@ -224,21 +224,20 @@ function renderHero(scenario, stars, total, previousBest, summary) {
   const hero = el('section', 'result-hero')
   hero.append(el('p', 'result__kicker', `${scenario.icon} ${scenario.title}`))
 
+  const grade = gradeForTotal(total)
+  const badge = el('div', 'level-badge', grade)
+  badge.append(el('small', null, '級'))
+  badge.setAttribute('role', 'img')
+  badge.setAttribute('aria-label', `${grade} 級`)
+
   const scoreline = el('div', 'result__scoreline')
   const score = el('p', 'result__score')
   const number = el('strong', null, '0')
   score.append(number, el('span', null, ' / 300'))
-  scoreline.append(score)
-
-  const badge = el('div', 'result__badge')
-  const grade = gradeForTotal(total)
-  badge.append(
-    el('span', 'level-badge', `${grade} 級`),
-    el('p', 'result__title', resultTitle(scenario, grade)),
-  )
-  scoreline.append(badge)
+  scoreline.append(badge, score)
   hero.append(scoreline)
 
+  hero.append(el('p', 'result__title', resultTitle(scenario, grade)))
   hero.append(el('p', 'result__summary', summary))
   hero.append(el('p', 'result__meta', `${stars} 顆星${stars > previousBest ? ' · 新紀錄' : ''}`))
 

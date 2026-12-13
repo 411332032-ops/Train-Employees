@@ -6,11 +6,36 @@ const root = document.getElementById('result')
 const COUNT_UP_MS = 1200
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-const DIMENSION_LABELS = [
-  ['satisfaction', '顧客滿意度'],
-  ['professional', '專業度'],
-  ['friendly', '親切度'],
+const CAPABILITIES = [
+  ['friendly', '情緒安撫', '親切度'],
+  ['professional', 'SOP 準確度', '專業度'],
+  ['satisfaction', '顧客滿意度', '滿意度'],
 ]
+
+const TITLES = {
+  'a-serving': '送餐節奏掌控',
+  'b-allergen': '過敏安心守護',
+  'c-spice': '辣度推薦專家',
+  'd-complaint': '客訴拆彈專家',
+  'e-wrong-order': '訂單修正能手',
+  'f-quality': '品質把關員',
+  'g-billing': '結帳爭議調解',
+  'h-crowd': '人潮調度師',
+  'i-phone-reservation': '電話訂位達人',
+  'j-meeting': '會議節奏大師',
+  'k-handoff': '跨團隊交接穩棋手',
+  'l-conflict': '衝突調解仲裁員',
+}
+
+const GRADE = { 3: 'S', 2: 'A', 1: 'B', 0: 'C' }
+
+function gradeForTotal(total) {
+  const average = total / 3
+  if (average >= 85) return 'S'
+  if (average >= 70) return 'A'
+  if (average >= 50) return 'B'
+  return 'C'
+}
 
 function el(tag, className, text) {
   const node = document.createElement(tag)
@@ -51,69 +76,94 @@ function countUp(target, to) {
     if (progress < 1) requestAnimationFrame(tick)
   }
   requestAnimationFrame(tick)
-  // rAF pauses in background tabs; make sure the final number always lands
   setTimeout(() => (target.textContent = String(to)), COUNT_UP_MS + 200)
 }
 
-function renderStars(stars) {
-  const wrap = el('div', 'stars')
-  wrap.setAttribute('role', 'img')
-  wrap.setAttribute('aria-label', `${stars} 顆星`)
-  for (let i = 0; i < 3; i++) {
-    const star = el('span', `star pop-in${i < stars ? ' star--on' : ''}`, i < stars ? '★' : '☆')
-    star.style.setProperty('--i', i)
-    star.setAttribute('aria-hidden', 'true')
-    wrap.append(star)
-  }
-  return wrap
+function signed(value) {
+  return value > 0 ? `+${value}` : String(value)
+}
+
+function classify(choice) {
+  const satisfaction = choice.effect?.satisfaction ?? 0
+  const professional = choice.effect?.professional ?? 0
+  const friendly = choice.effect?.friendly ?? 0
+
+  if (professional < 0 || satisfaction < 0) return { label: '踩雷', tone: 'bad', miss: true }
+  if (satisfaction > 0 && professional >= 0 && friendly >= 0) return { label: '亮點', tone: 'good', miss: false }
+  return { label: '維持', tone: 'neutral', miss: false }
+}
+
+function resultTitle(scenario, grade) {
+  if (grade === 'S' || grade === 'A') return TITLES[scenario.id] ?? '情境達人'
+  if (grade === 'B') return '持續練習中'
+  return '再加油'
 }
 
 function renderBars(scores) {
-  const list = el('ul', 'bars')
+  const bars = el('div', 'bars')
   const fills = []
-  for (const [key, label] of DIMENSION_LABELS) {
-    const li = el('li')
+
+  for (const [key, label, note] of CAPABILITIES) {
+    const item = el('div', 'bar')
     const head = el('div', 'bar__head')
-    head.append(el('span', null, label), el('span', null, String(scores[key])))
+    head.append(el('span', null, label), el('span', 'bar__value', String(scores[key])))
+
     const track = el('div', 'bar__track')
+    track.setAttribute('role', 'progressbar')
+    track.setAttribute('aria-valuemin', '0')
+    track.setAttribute('aria-valuemax', '100')
+    track.setAttribute('aria-valuenow', String(scores[key]))
+    track.setAttribute('aria-label', label)
+
     const fill = el('div', 'bar__fill')
+    fill.setAttribute('aria-hidden', 'true')
     track.append(fill)
-    li.append(head, track)
-    list.append(li)
+
+    item.append(head, track, el('p', 'bar__note', note))
+    bars.append(item)
     fills.push([fill, scores[key]])
   }
-  // set the widths on the next frame so the CSS transition animates from 0
-  requestAnimationFrame(() => requestAnimationFrame(() => fills.forEach(([fill, value]) => (fill.style.width = `${value}%`))))
-  return list
+
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => fills.forEach(([fill, value]) => (fill.style.width = `${value}%`))),
+  )
+  return bars
 }
 
-function renderReview(session, scenario, sopList) {
-  const section = el('section', 'review')
-  section.append(el('h2', null, '建議複習'))
-  const misses = session.history
-    .map(({ nodeId, choiceIndex }) => scenario.nodes[nodeId].choices[choiceIndex])
-    // an answer can please the customer yet still break the SOP, so professional counts too
-    .filter(choice => choice.sop && ((choice.effect?.satisfaction ?? 0) < 0 || (choice.effect?.professional ?? 0) < 0))
+function renderAnalysis(choice, info, sopList) {
+  const wrap = el('div', 'timeline__analysis')
+  const effects = choice.effect ?? {}
 
-  if (!misses.length) {
-    section.append(el('p', 'review__ok', '沒有需要特別複習的地方，做得很好！🎉'))
-    return section
+  const deltas = el('div', 'timeline__deltas')
+  for (const [key, label] of [['satisfaction', '滿意度'], ['professional', '專業度'], ['friendly', '親切度']]) {
+    const value = effects[key] ?? 0
+    const tone = value > 0 ? 'pos' : value < 0 ? 'neg' : 'flat'
+    deltas.append(el('span', `timeline__delta timeline__delta--${tone}`, `${label} ${signed(value)}`))
   }
-  for (const choice of misses) {
+  wrap.append(deltas, el('p', 'timeline__pick', `你：${choice.text}`))
+
+  const explanation = el('p', 'timeline__explanation')
+  if (info.miss) {
+    explanation.textContent = '這個選項讓專業度或滿意度受損；即使當下可能讓客人開心，也不建議複製。下次可以先確認事實、把能承諾的範圍說清楚，再給出下一步。'
+  } else if (info.label === '亮點') {
+    explanation.textContent = '這個選項在專業與親切度上都守住，是一個可以複製的穩健做法。'
+  } else {
+    explanation.textContent = '這個選項的效果相稱；下次可以觀察客人反應，再決定是否更積極或更穩健。'
+  }
+  wrap.append(explanation)
+
+  if (choice.sop) {
     const entry = sopList.find(s => s.id === choice.sop)
-    const item = el('div', 'review__item')
-    item.append(el('p', 'review__pick', `你選了：${choice.text}`))
     if (entry) {
-      const details = el('details')
-      const summary = el('summary', null, `💡 複習：${entry.title}`)
-      if (entry.draft) summary.append(' ', el('span', 'badge-draft', '待確認'))
-      details.append(summary)
-      const body = el('pre', 'review__body')
-      const source = el('p', 'review__source', `出處：${entry.file}`)
-      details.append(body, source)
+      const sopDetails = el('details', 'timeline__sop')
+      const sopSummary = el('summary', null, `SOP 錦囊：${entry.title}`)
+      if (entry.draft) sopSummary.append(' ', el('span', 'badge-draft', '待確認'))
+      const body = el('pre', 'timeline__sop-body')
+      const source = el('p', 'timeline__sop-source', `出處：${entry.file}`)
+      sopDetails.append(sopSummary, body, source)
       let loaded = false
-      details.addEventListener('toggle', async () => {
-        if (!details.open || loaded) return
+      sopDetails.addEventListener('toggle', async () => {
+        if (!sopDetails.open || loaded) return
         loaded = true
         try {
           body.textContent = await loadSop(entry)
@@ -122,11 +172,78 @@ function renderReview(session, scenario, sopList) {
           loaded = false
         }
       })
-      item.append(details)
+      wrap.append(sopDetails)
     }
-    section.append(item)
   }
-  return section
+
+  return wrap
+}
+
+function buildTimeline(session, scenario, sopList) {
+  const list = el('ol', 'timeline')
+  if (!session.history.length) {
+    list.append(el('li', 'timeline__empty', '尚無對話紀錄。'))
+    return list
+  }
+
+  session.history.forEach((entry, index) => {
+    const node = scenario.nodes[entry.nodeId]
+    const choice = node.choices[entry.choiceIndex]
+    const info = classify(choice)
+
+    const item = el('li', `timeline__item timeline__item--${info.tone}`)
+    const marker = el('span', 'timeline__marker', String(index + 1))
+    marker.setAttribute('aria-hidden', 'true')
+
+    const body = el('div', 'timeline__body')
+    const head = el('div', 'timeline__head')
+    head.append(
+      el('span', `timeline__label timeline__label--${info.tone}`, info.label),
+      el('span', 'timeline__round', `第 ${index + 1} 輪`),
+    )
+
+    const excerpt = el('p', 'timeline__excerpt')
+    excerpt.append(
+      el('span', 'timeline__quote', `客人：${node.customer}`),
+      document.createTextNode(' '),
+      el('span', 'timeline__quote', `你：${choice.text}`),
+    )
+
+    const details = el('details', 'timeline__detail')
+    details.append(el('summary', null, '查看這輪的解析'), renderAnalysis(choice, info, sopList))
+    body.append(head, excerpt, details)
+
+    item.append(marker, body)
+    list.append(item)
+  })
+
+  return list
+}
+
+function renderHero(scenario, stars, total, previousBest, summary) {
+  const hero = el('section', 'result-hero')
+  hero.append(el('p', 'result__kicker', `${scenario.icon} ${scenario.title}`))
+
+  const scoreline = el('div', 'result__scoreline')
+  const score = el('p', 'result__score')
+  const number = el('strong', null, '0')
+  score.append(number, el('span', null, ' / 300'))
+  scoreline.append(score)
+
+  const badge = el('div', 'result__badge')
+  const grade = gradeForTotal(total)
+  badge.append(
+    el('span', 'level-badge', `${grade} 級`),
+    el('p', 'result__title', resultTitle(scenario, grade)),
+  )
+  scoreline.append(badge)
+  hero.append(scoreline)
+
+  hero.append(el('p', 'result__summary', summary))
+  hero.append(el('p', 'result__meta', `${stars} 顆星${stars > previousBest ? ' · 新紀錄' : ''}`))
+
+  countUp(number, total)
+  return hero
 }
 
 async function start() {
@@ -159,20 +276,20 @@ async function start() {
   document.title = `${item.scenario.title} 結算 - 外場新人 RPG 訓練場`
 
   const report = el('section', 'report')
-  report.append(el('h1', null, `${item.scenario.icon} ${item.scenario.title}`))
-  report.append(el('p', 'report__sub', stars > previousBest ? '新紀錄！' : '演練完成'))
-  report.append(renderStars(stars))
-
   const total = Object.values(session.scores).reduce((sum, n) => sum + n, 0)
-  const xp = el('p', 'xp')
-  const xpNumber = el('strong', null, '0')
-  xp.append('獲得經驗值 ', xpNumber, ' EXP')
-  report.append(xp)
-  countUp(xpNumber, total)
+  report.append(renderHero(item.scenario, stars, total, previousBest, verdict(session.scores)))
 
-  report.append(renderBars(session.scores))
-  report.append(el('p', 'verdict', verdict(session.scores)))
-  report.append(renderReview(session, item.scenario, catalog.sop))
+  const capabilities = el('section', 'result-panel')
+  capabilities.append(el('h2', null, '能力表現'))
+  capabilities.append(el('p', 'section__hint', '依滿意度、專業度、親切度三項即時計算。'))
+  capabilities.append(renderBars(session.scores))
+  report.append(capabilities)
+
+  const review = el('section', 'result-panel result-panel--review')
+  review.append(el('h2', null, `對話復盤（${session.history.length} 輪）`))
+  review.append(el('p', 'section__hint', '預設只顯示每輪的踩雷／亮點，展開即可看到解析與 SOP 錦囊。'))
+  review.append(buildTimeline(session, item.scenario, catalog.sop))
+  report.append(review)
 
   const actions = el('div', 'actions')
   actions.append(link(`play.html?id=${encodeURIComponent(id)}`, 'btn', '重玩這關'))

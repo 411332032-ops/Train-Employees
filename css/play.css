@@ -5,7 +5,7 @@
   text-decoration: none;
   font-weight: 700;
 }
-.back-link:hover { color: var(--accent); }
+.back-link:hover { color: var(--accent-dark); }
 
 .stage {
   display: grid;
@@ -13,21 +13,21 @@
   gap: 20px;
 }
 @media (min-width: 760px) {
-  .stage { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; }
+  .stage { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; }
 }
 
 .panel {
   padding: 22px;
   background: var(--card);
-  border: 3px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
 
 /* left: visual stage */
 .visual { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.scene-title { margin: 0 0 4px; font-size: 1.1rem; color: var(--muted); }
-.customer-name { margin: 0; font-size: 1.3rem; font-weight: 700; }
+.scene-title { margin: 0 0 4px; font-size: 0.95rem; color: var(--muted); font-weight: 400; }
+.customer-name { margin: 0; font-size: 1.25rem; color: var(--ink); font-weight: 700; }
 .customer-face {
   margin: 10px 0;
   font-size: clamp(5rem, 18vw, 8rem);
@@ -40,40 +40,41 @@
   width: 100%;
   min-height: 3.2em;
   margin: 6px 0 18px;
-  padding: 10px 14px;
+  padding: 12px 16px;
   font-size: 0.95rem;
   color: var(--ink);
-  background: #fff1d6;
-  border: 2px solid var(--gold);
-  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
 }
 .bubble::before {
   content: "";
   position: absolute;
-  top: -10px;
+  top: -9px;
   left: 50%;
-  width: 16px;
-  height: 16px;
-  background: #fff1d6;
-  border-top: 2px solid var(--gold);
-  border-left: 2px solid var(--gold);
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
   transform: translateX(-50%) rotate(45deg);
 }
 .bubble--idle { color: var(--muted); }
 
 .meter { width: 100%; }
-.meter__label { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 700; }
+.meter__label { display: flex; justify-content: space-between; margin-bottom: 6px; color: var(--ink); font-weight: 700; }
 .meter__track {
-  height: 20px;
+  height: 12px;
   overflow: hidden;
-  background: #efe0c6;
-  border: 2px solid var(--line);
-  border-radius: 999px;
+  background: var(--sunken);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
 }
 .meter__fill {
   height: 100%;
-  background: linear-gradient(90deg, #ffb347, var(--good));
-  border-radius: 999px;
+  background: var(--accent);
+  border-radius: var(--radius-pill);
   transition: width 0.6s ease, background 0.3s ease;
 }
 .meter--low .meter__fill { background: var(--bad); }
@@ -82,12 +83,13 @@
 .line {
   min-height: 4.5em;
   margin: 0 0 18px;
-  padding: 14px 16px;
-  font-size: 1.15rem;
-  font-weight: 700;
-  background: #fff;
-  border-left: 6px solid var(--accent);
-  border-radius: 10px;
+  padding: 16px;
+  font-size: 1.05rem;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
   cursor: pointer;
 }
 .choices { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -95,26 +97,28 @@
   width: 100%;
   padding: 12px 16px;
   font: inherit;
+  font-weight: 400;
   text-align: left;
   color: var(--ink);
-  background: #fffaf0;
-  border: 2px solid var(--line);
-  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+  transition: border-color 0.12s ease, background 0.12s ease;
 }
-.choice:hover:not(:disabled) { transform: translateX(4px); border-color: var(--gold); background: #fff1d6; }
+.choice:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
 .choice:disabled { cursor: default; opacity: 0.55; }
 .choice.fade-in { animation-name: fade-in-up; }
 
 .sop {
   margin-top: 18px;
-  padding: 10px 14px;
-  background: #eef7f1;
-  border: 2px solid #bfe0cd;
-  border-radius: 14px;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
 }
-.sop summary { cursor: pointer; font-weight: 700; }
+.sop summary { cursor: pointer; color: var(--ink); font-weight: 700; }
 .sop__body {
   margin: 8px 0 0;
   white-space: pre-wrap;
@@ -126,31 +130,32 @@
 
 .finish { margin-top: 18px; text-align: right; }
 
-/* volume practice (scenario A) */
+/* volume practice */
 .voice {
   margin-top: 4px;
   padding: 16px;
   text-align: center;
-  background: #fff1d6;
-  border: 2px solid var(--gold);
-  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
 }
-.voice__title { margin: 0 0 6px; font-weight: 700; }
-.voice__line { margin: 0 0 14px; font-size: 1.05rem; font-weight: 700; }
+.voice__title { margin: 0 0 6px; color: var(--ink); font-weight: 700; }
+.voice__line { margin: 0 0 14px; font-size: 1.05rem; font-weight: 700; color: var(--ink); }
 .voice__meter {
   position: relative;
   height: 22px;
   margin: 0 0 10px;
   overflow: hidden;
-  background: #efe0c6;
-  border: 2px solid var(--line);
-  border-radius: 999px;
+  background: var(--sunken);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
 }
 .voice__fill {
   width: 0;
   height: 100%;
-  background: var(--good);
-  border-radius: 999px;
+  background: var(--accent);
+  border-radius: var(--radius-pill);
   transition: width 0.08s linear, background 0.2s ease;
 }
 .voice__fill--low { background: var(--bad); }
@@ -161,7 +166,7 @@
   width: 3px;
   background: var(--ink);
 }
-.voice__status { min-height: 1.6em; margin: 0 0 10px; font-weight: 700; }
+.voice__status { min-height: 1.6em; margin: 0 0 10px; color: var(--ink); font-weight: 700; }
 .voice__status--warn { color: var(--bad-text); }
 .voice__status--ok { color: var(--good-text); }
 .voice__actions { display: flex; gap: 10px; justify-content: center; }

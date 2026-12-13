@@ -21,7 +21,6 @@ function renderCard(item, index) {
   const card = el(playable ? 'a' : 'div', 'card')
   if (playable) {
     card.href = `play.html?id=${encodeURIComponent(meta.id)}`
-    card.classList.add('float-glow')
   } else {
     card.classList.add(error ? 'card--error' : 'card--disabled')
   }

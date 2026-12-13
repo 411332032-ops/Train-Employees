@@ -23,10 +23,6 @@
   30% { transform: rotate(-12deg); }
   60% { transform: rotate(8deg); }
 }
-@keyframes float-glow {
-  0%, 100% { box-shadow: var(--shadow), 0 0 0 rgba(242, 177, 52, 0); }
-  50% { box-shadow: var(--shadow), 0 0 26px rgba(242, 177, 52, 0.75); }
-}
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-4px); }
@@ -39,7 +35,6 @@
 }
 
 .fade-in { animation: fade-in-up 0.5s ease both; animation-delay: calc(var(--i, 0) * 90ms); }
-.float-glow:hover { animation: float-glow 1.6s ease-in-out infinite; }
 .shake { animation: shake 0.4s ease-in-out infinite; }
 .pop-in { animation: pop-in 0.5s ease both; animation-delay: calc(var(--i, 0) * 350ms); }
 

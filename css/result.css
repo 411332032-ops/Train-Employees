@@ -347,3 +347,61 @@
   padding: 20px 24px 24px;
   border-top: 1px solid var(--line);
 }
+
+/* === 現代極簡 RPG 訓練場覆蓋樣式 === */
+:root {
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --muted: #64748B;
+  --primary: #EA580C; /* 餐飲溫暖橘，若喜歡科技藍可改 #2563EB */
+  --border: #E2E8F0;
+}
+
+body {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif !important;
+  line-height: 1.6;
+  margin: 0;
+  padding: 24px 16px;
+}
+
+/* 讓所有主要區塊自動變成乾淨的白底浮動卡片 */
+main, .container, .card, .result-box, section {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04) !important;
+  padding: 24px !important;
+  max-width: 680px;
+  margin: 0 auto 20px auto;
+}
+
+/* 標題與次要文字層次 */
+h1, h2, h3 { color: #0F172A !important; font-weight: 700; margin-top: 0; }
+p, li { color: var(--muted); }
+
+/* 統一按鈕樣式（去掉厚重陰影與粗黑框） */
+button, .btn, a.button {
+  background: var(--primary) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 10px 20px !important;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+button:hover, .btn:hover { opacity: 0.9; }
+
+/* 進度條 / 怒氣條極簡化 */
+progress, .progress-bar {
+  height: 10px !important;
+  border-radius: 999px !important;
+  overflow: hidden;
+  background: #F1F5F9 !important;
+  border: none !important;
+}

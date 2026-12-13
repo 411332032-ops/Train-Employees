@@ -1,0 +1,73 @@
+{
+  "id": "i-phone-reservation",
+  "title": "電話訂位與特殊需求",
+  "icon": "📞",
+  "tag": "電話服務",
+  "customer": { "name": "林阿姨", "mood": "worried" },
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "customer": "你好，我想訂六個人的位，今晚七點，可以嗎？我朋友對海鮮過敏。",
+      "choices": [
+        { "text": "好的，我先幫您確認七點六人位，並記錄海鮮過敏。請問是到店或外帶？可以告訴我您的姓名與聯絡電話，我確認後會回覆您。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n2a", "sop": "phone-reservation" },
+        { "text": "沒問題，七點六人沒問題，海鮮就不用吃，我先幫你留位。", "effect": { "satisfaction": 6, "professional": -14, "friendly": 8 }, "mood": "happy", "next": "n2b", "sop": "phone-reservation" },
+        { "text": "讓我想想，可能不行，你先等一下。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n2c" },
+        { "text": "我們不接電話訂位，請自己來時再說。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n2c" }
+      ]
+    },
+    "n2a": {
+      "customer": "可以，請問是外帶或到店？我們是過生日，想坐安靜一點的位子。",
+      "choices": [
+        { "text": "到店就好。生日我記下來，會請廚房確認海鮮相關需求與可用的餐點，座位也一並告知；在確認前我不會承諾任何替代做法。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n3g", "sop": "phone-reservation" },
+        { "text": "生日當然要擺蛋糕，免費給你一個，我先記下來。", "effect": { "satisfaction": 6, "professional": -14, "friendly": 8 }, "mood": "happy", "next": "n3b", "sop": "phone-reservation" },
+        { "text": "先跟你說說看，等會再決定。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n3b" },
+        { "text": "你自己來時再說幾句。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b" }
+      ]
+    },
+    "n2b": {
+      "customer": "那海鮮那位能不能先不點？我女友對香料也不太敏感，不用太辣。",
+      "choices": [
+        { "text": "不好意思，我剛剛說得太肯定了。海鮮與香料需求我都會一併向廚房確認，確認前請先不要假設這些都可以安排；您可先給我姓名與電話，我確認後回覆。", "effect": { "satisfaction": 6, "professional": 12, "friendly": 4 }, "mood": "neutral", "next": "n3g", "sop": "phone-reservation" },
+        { "text": "海鮮不用就沒問題，其他都好，我先幫你留。", "effect": { "satisfaction": 4, "professional": -14, "friendly": 4 }, "mood": "happy", "next": "n3b", "sop": "phone-reservation" },
+        { "text": "我再問問看。", "effect": { "satisfaction": -6, "professional": -5, "friendly": -5 }, "mood": "worried", "next": "n3b" },
+        { "text": "那你們自己決定吧。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b" }
+      ]
+    },
+    "n2c": {
+      "customer": "你們怎麼會說不好？我已經問了三家都可以。",
+      "choices": [
+        { "text": "不好意思，讓您很著急。我需要先確認七點六人位與海鮮需求，確認前不會先下訂單；可以請您等我幾分鐘，我確認後立刻回覆您。", "effect": { "satisfaction": 10, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n3g", "sop": "phone-reservation" },
+        { "text": "好，那我幫你留七點，海鮮就不要，先这样。", "effect": { "satisfaction": 4, "professional": -12, "friendly": 6 }, "mood": "happy", "next": "n3b", "sop": "phone-reservation" },
+        { "text": "我不知道。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n3b" },
+        { "text": "你們自己去別家。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b" }
+      ]
+    },
+    "n3g": {
+      "customer": "那我要不要幫你留位？如果今天下午要改，可以取消嗎？",
+      "choices": [
+        { "text": "我會先確認訂位與取消規定，再以文字或電話把姓名、時間、人數與需求告知您；規定尚未確認前，我不會承諾免費取消。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "happy", "next": "n4", "sop": "phone-reservation" },
+        { "text": "可以免費取消，隨時都行，我先記下來。", "effect": { "satisfaction": 4, "professional": -12, "friendly": 6 }, "mood": "happy", "next": "n4", "sop": "phone-reservation" },
+        { "text": "應該可以吧。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n4" },
+        { "text": "取消就算了。", "effect": { "satisfaction": -16, "professional": -12, "friendly": -15 }, "mood": "angry", "next": "n4" }
+      ]
+    },
+    "n3b": {
+      "customer": "那你到底有沒有留位？我時間不多。",
+      "choices": [
+        { "text": "目前尚未確認好，我立刻去查；查完會用您留的電話回覆，告知確定或可用的時間，不會先說已留好。", "effect": { "satisfaction": 8, "professional": 12, "friendly": 6 }, "mood": "neutral", "next": "n4", "sop": "phone-reservation" },
+        { "text": "已經幫你留好了，不用再等。", "effect": { "satisfaction": 3, "professional": -14, "friendly": 4 }, "mood": "happy", "next": "n4" },
+        { "text": "我再看看。", "effect": { "satisfaction": -6, "professional": -5, "friendly": -5 }, "mood": "worried", "next": "n4" },
+        { "text": "你急什麼。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n4" }
+      ]
+    },
+    "n4": {
+      "customer": "好，那我等你的回覆。對了，今天是我朋友生日，可以準備一個小蛋糕嗎？",
+      "choices": [
+        { "text": "蛋糕與過敏需求我都會一起確認，確認後會告知可行做法與費用，並把整段訂位資訊再確認一次；確認前我不會承諾免費或特定蛋糕。", "effect": { "satisfaction": 10, "professional": 12, "friendly": 8 }, "mood": "happy", "next": null, "sop": "phone-reservation" },
+        { "text": "當然可以，免費給你一個小蛋糕，我先記下來。", "effect": { "satisfaction": 4, "professional": -14, "friendly": 4 }, "mood": "happy", "next": null },
+        { "text": "蛋糕好像有，不太確定。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": null },
+        { "text": "這部份我們不提供。", "effect": { "satisfaction": -16, "professional": -12, "friendly": -14 }, "mood": "angry", "next": null }
+      ]
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "j-meeting",
+  "title": "會議臨截止被打斷",
+  "icon": "🗓️",
+  "tag": "會議主持",
+  "customer": { "name": "林小英", "mood": "confused" },
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "customer": "會議快要開始了，董事長十五分鐘後就來，而且還想聽我們的進度報告。",
+      "choices": [
+        { "text": "好的，我們先確認今天必須完成的三點與時間，我提醒大家十三點前先給關鍵進度，其他細節會後再補。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n2a", "sop": "meeting-running" },
+        { "text": "沒問題，我們全部講完再給他，時間應該夠。", "effect": { "satisfaction": 6, "professional": -14, "friendly": 8 }, "mood": "happy", "next": "n2b", "sop": "meeting-running" },
+        { "text": "我先看看時間，可能不行。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n2c" },
+        { "text": "那我不開會，等一下再說。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n2c" }
+      ]
+    },
+    "n2a": {
+      "customer": "好的，那我先講三個重點，其他的會後再補。",
+      "choices": [
+        { "text": "很好。請從三個重點開始，先說完成、進行中與卡住的事；若需要決定，請在最後指出需要董事長做什麼。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "happy", "next": "n3g", "sop": "meeting-running" },
+        { "text": "我把全部細節都講完，保證不漏。", "effect": { "satisfaction": 6, "professional": -14, "friendly": 8 }, "mood": "happy", "next": "n3b", "sop": "meeting-running" },
+        { "text": "好，等會再說。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n3b" },
+        { "text": "你們先會後聊。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b" }
+      ]
+    },
+    "n2b": {
+      "customer": "可是時間很多啊，反正都快到了。",
+      "choices": [
+        { "text": "時間其實不多。我們先用一個時間軸，把必須決定的事放前面，其他議題列入會後追蹤；您看可以嗎？", "effect": { "satisfaction": 6, "professional": 12, "friendly": 4 }, "mood": "neutral", "next": "n3g", "sop": "meeting-running" },
+        { "text": "對，時間夠，我們慢慢講。", "effect": { "satisfaction": 4, "professional": -14, "friendly": 4 }, "mood": "happy", "next": "n3b", "sop": "meeting-running" },
+        { "text": "我覺得好像還好。", "effect": { "satisfaction": -6, "professional": -5, "friendly": -5 }, "mood": "worried", "next": "n3b" },
+        { "text": "那就照你們的來。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b" }
+      ]
+    },
+    "n2c": {
+      "customer": "你是在拖延嗎？我真的不想吃虧。",
+      "choices": [
+        { "text": "不好意思，讓您以為我在拖延。我現在就把要講的三點與時間告知您，先從最需要決定的事開始；您同意嗎？", "effect": { "satisfaction": 10, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n3g", "sop": "meeting-running" },
+        { "text": "我沒有拖延，都是你的問題。", "effect": { "satisfaction": 3, "professional": -14, "friendly": 4 }, "mood": "angry", "next": "n3b", "sop": "meeting-running" },
+        { "text": "可能就是時間不太對。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n3b" },
+        { "text": "那算了，不開會了。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b" }
+      ]
+    },
+    "n3g": {
+      "customer": "我只想知道今天能不能獲得一個決定，否則我要去找老闆。",
+      "choices": [
+        { "text": "我們先確認今天要的決定、負責人與截止時間；若有事項今天無法決定，我會明確列出下一步與誰來跟進，會後發給您。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "happy", "next": "n4", "sop": "meeting-running" },
+        { "text": "我決定就好，你們照我說的做。", "effect": { "satisfaction": 4, "professional": -12, "friendly": 6 }, "mood": "happy", "next": "n4", "sop": "meeting-running" },
+        { "text": "這要看們的運氣。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n4" },
+        { "text": "沒有決定就算了。", "effect": { "satisfaction": -16, "professional": -12, "friendly": -15 }, "mood": "angry", "next": "n4" }
+      ]
+    },
+    "n3b": {
+      "customer": "那你什麼時候能給我個結論？我現在就要。",
+      "choices": [
+        { "text": "我先確認我今天能負責的事，給您一個具體的下一步與時間；已決定和待定的會分開說，會後用文字確認。", "effect": { "satisfaction": 8, "professional": 12, "friendly": 6 }, "mood": "neutral", "next": "n4", "sop": "meeting-running" },
+        { "text": "現在就給你結論，反正就是要改。", "effect": { "satisfaction": 3, "professional": -14, "friendly": 4 }, "mood": "happy", "next": "n4" },
+        { "text": "我再想想。", "effect": { "satisfaction": -6, "professional": -5, "friendly": -5 }, "mood": "worried", "next": "n4" },
+        { "text": "你別煩我。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n4" }
+      ]
+    },
+    "n4": {
+      "customer": "好，那我記錄下來。會後你可以把今天的決定和下一步發給我嗎？",
+      "choices": [
+        { "text": "可以。會後我會把決定、負責人與截止時間整理成簡短摘要發給您；如果有待確認事項，我會一併標明。", "effect": { "satisfaction": 10, "professional": 12, "friendly": 8 }, "mood": "happy", "next": null, "sop": "meeting-running" },
+        { "text": "當然，馬上通知大家，沒問題。", "effect": { "satisfaction": 4, "professional": -14, "friendly": 4 }, "mood": "happy", "next": null },
+        { "text": "應該可以吧。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": null },
+        { "text": "你自己去找。", "effect": { "satisfaction": -16, "professional": -12, "friendly": -14 }, "mood": "angry", "next": null }
+      ]
+    }
+  }
+}

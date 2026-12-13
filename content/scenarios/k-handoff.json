@@ -1,0 +1,73 @@
+{
+  "id": "k-handoff",
+  "title": "跨團隊交接與資訊缺口",
+  "icon": "🔀",
+  "tag": "跨部門協作",
+  "customer": { "name": "陳維", "mood": "worried" },
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "customer": "設計團隊要在明天上交，但產品團隊還沒給最終規格，我不知道該先做什麼。",
+      "choices": [
+        { "text": "我們先確認目的、期限、需要的交付物與完成標準；先告知哪些可以開始、哪些必須等規格，再約一個檢查點。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n2a", "sop": "cross-team-handoff" },
+        { "text": "先照舊規畫，等等再改，應該沒事。", "effect": { "satisfaction": 6, "professional": -14, "friendly": 8 }, "mood": "happy", "next": "n2b", "sop": "cross-team-handoff" },
+        { "text": "我再等等看，說不定很快就有了。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n2c" },
+        { "text": "這不是我的事，先不要理我。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n2c" }
+      ]
+    },
+    "n2a": {
+      "customer": "那如果明天早上還沒到規格呢？我不能整晚等。",
+      "choices": [
+        { "text": "那我們先用明確的假設做一個可用的版本，假設會標記出來，並設定今天下午的檢查點；若規格改動，再約誰調整與多久內。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n3g", "sop": "cross-team-handoff" },
+        { "text": "那就先做，出問題再修正。", "effect": { "satisfaction": 6, "professional": -14, "friendly": 8 }, "mood": "happy", "next": "n3b", "sop": "cross-team-handoff" },
+        { "text": "應該會有的。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n3b" },
+        { "text": "你自己承擔。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b" }
+      ]
+    },
+    "n2b": {
+      "customer": "舊規不是已經定了嗎？為什麼還要等？",
+      "choices": [
+        { "text": "這是我沒說清楚。先區分已確認的舊規、可能改的部分與完全未知的事項；您可以先用已確認的部分做，未知部分我標出並在今天確認。", "effect": { "satisfaction": 6, "professional": 12, "friendly": 4 }, "mood": "neutral", "next": "n3g", "sop": "cross-team-handoff" },
+        { "text": "舊規沒錯，你照舊做就對了。", "effect": { "satisfaction": 4, "professional": -14, "friendly": 4 }, "mood": "happy", "next": "n3b", "sop": "cross-team-handoff" },
+        { "text": "我也不太清楚。", "effect": { "satisfaction": -6, "professional": -5, "friendly": -5 }, "mood": "worried", "next": "n3b" },
+        { "text": "那你問問別人。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b" }
+      ]
+    },
+    "n2c": {
+      "customer": "你是在推我的責任嗎？我明天就要交。",
+      "choices": [
+        { "text": "不好意思，我交接說得不清楚。我先把我們共同的目標、明天要的交付與目前缺的資訊列出來，然後一起決定今天能做到哪一段。", "effect": { "satisfaction": 10, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n3g", "sop": "cross-team-handoff" },
+        { "text": "不是我的事，你們兩個自己搞。", "effect": { "satisfaction": 3, "professional": -14, "friendly": 4 }, "mood": "angry", "next": "n3b", "sop": "cross-team-handoff" },
+        { "text": "可能就是時間不對。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n3b" },
+        { "text": "那你自己拿去做。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b" }
+      ]
+    },
+    "n3g": {
+      "customer": "好，那我要一個可以用的版本，不能只是「待確認」。",
+      "choices": [
+        { "text": "我會給一個可用的草稿，明確寫出假設、待確認事項、負責人與檢查時間；若假設改變，我會告知哪些要重做。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "happy", "next": "n4", "sop": "cross-team-handoff" },
+        { "text": "我先給一個完美版，等會再改。", "effect": { "satisfaction": 4, "professional": -12, "friendly": 6 }, "mood": "happy", "next": "n4", "sop": "cross-team-handoff" },
+        { "text": "先丟一版吧，反正有東西。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n4" },
+        { "text": "沒有規格就不能做。", "effect": { "satisfaction": -16, "professional": -12, "friendly": -15 }, "mood": "angry", "next": "n4" }
+      ]
+    },
+    "n3b": {
+      "customer": "你到底有沒有跟設計團隊說過？我不想重來。",
+      "choices": [
+        { "text": "你說得對，這部分我沒傳達清楚。我會確認實際通知了誰、說了什麼，今天下午再以書面更新，並安排檢查點。", "effect": { "satisfaction": 8, "professional": 12, "friendly": 6 }, "mood": "neutral", "next": "n4", "sop": "cross-team-handoff" },
+        { "text": "我已告訴他們了，應該沒問題。", "effect": { "satisfaction": 3, "professional": -14, "friendly": 4 }, "mood": "happy", "next": "n4" },
+        { "text": "我再確認一次。", "effect": { "satisfaction": -6, "professional": -5, "friendly": -5 }, "mood": "worried", "next": "n4" },
+        { "text": "你信不信自己看。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n4" }
+      ]
+    },
+    "n4": {
+      "customer": "那我明天九點前要能拿到東西。你今天幫我確認一下可以嗎？",
+      "choices": [
+        { "text": "可以，我今天會與對方確認，並在下班前用書面摘要回報：已確認、待確認、下一步與若延遲的風險；若無法在九點前完成，我會提前說明。", "effect": { "satisfaction": 10, "professional": 12, "friendly": 8 }, "mood": "happy", "next": null, "sop": "cross-team-handoff" },
+        { "text": "可以，我現在就全部處理掉。", "effect": { "satisfaction": 4, "professional": -14, "friendly": 4 }, "mood": "happy", "next": null },
+        { "text": "應該可以吧。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": null },
+        { "text": "九點太晚了。", "effect": { "satisfaction": -16, "professional": -12, "friendly": -14 }, "mood": "angry", "next": null }
+      ]
+    }
+  }
+}

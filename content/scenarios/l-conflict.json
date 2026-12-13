@@ -1,0 +1,73 @@
+{
+  "id": "l-conflict",
+  "title": "同事衝突的調解",
+  "icon": "🤝",
+  "tag": "衝突與情緒",
+  "customer": { "name": "周怡", "mood": "angry" },
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "customer": "林伯昨天會上我被當眾說我效率低，我明天還要跟他對班，你幫我想想怎麼說。",
+      "choices": [
+        { "text": "先跟你說，這樣被當眾批評很難受。可以跟我說發生了什麼、你最希望得到怎樣的結果嗎？我們可以找一個私下的時候談。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n2a", "sop": "conflict-mediation" },
+        { "text": "他應該是心情不好，你不要太較真。", "effect": { "satisfaction": 6, "professional": -14, "friendly": 8 }, "mood": "happy", "next": "n2b", "sop": "conflict-mediation" },
+        { "text": "我也遇過，先冷靜一下再說。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n2c" },
+        { "text": "你可能做得有問題。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n2c" }
+      ]
+    },
+    "n2a": {
+      "customer": "他說我跑太慢，結果客戶等了一小時。我只想當面說清楚，不想再鬧大。",
+      "choices": [
+        { "text": "你願意先說具體是哪一件事、客戶等了多久、你希望他怎麼回應嗎？我們可以約私下時間，先釐清事實與需求，再決定要不要一起處理。", "effect": { "satisfaction": 12, "professional": 12, "friendly": 8 }, "mood": "happy", "next": "n3g", "sop": "conflict-mediation" },
+        { "text": "你當面講就好，讓他嚴一點。", "effect": { "satisfaction": 6, "professional": -14, "friendly": 8 }, "mood": "happy", "next": "n3b", "sop": "conflict-mediation" },
+        { "text": "你先想想有沒有道理。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n3b" },
+        { "text": "你們兩個人都太糾結了。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b" }
+      ]
+    },
+    "n2b": {
+      "customer": "可是他真的說我很差，其他人都在聽，我不可能就這樣算了。",
+      "choices": [
+        { "text": "當眾被批評當然很難受。我們可以先約私下會談，說清楚具體情況與你希望改的地方；如果他情緒太大或情況涉及偏頗，我可以幫你處理或建議升級。", "effect": { "satisfaction": 6, "professional": 12, "friendly": 4 }, "mood": "neutral", "next": "n3g", "sop": "conflict-mediation" },
+        { "text": "當場反駁一句，讓他知道你們不產氣。", "effect": { "satisfaction": 4, "professional": -14, "friendly": 4 }, "mood": "happy", "next": "n3b", "sop": "conflict-mediation" },
+        { "text": "也許他沒那個意思。", "effect": { "satisfaction": -6, "professional": -5, "friendly": -5 }, "mood": "worried", "next": "n3b" },
+        { "text": "那你當場就反過來講。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b" }
+      ]
+    },
+    "n2c": {
+      "customer": "你覺得我是不是太敏感了？我真的很受傷。",
+      "choices": [
+        { "text": "不好意思，我剛剛不該那樣說。被當眾批評很讓人受傷。我們先把你受到的影響和你希望的結果說清楚，再想下一步。", "effect": { "satisfaction": 10, "professional": 12, "friendly": 8 }, "mood": "neutral", "next": "n3g", "sop": "conflict-mediation" },
+        { "text": "敏感點是真，你還是講一講。", "effect": { "satisfaction": 3, "professional": -14, "friendly": 4 }, "mood": "angry", "next": "n3b", "sop": "conflict-mediation" },
+        { "text": "先不用那麼嚴重地想。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n3b" },
+        { "text": "你太容易讓步了。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n3b" }
+      ]
+    },
+    "n3g": {
+      "customer": "那我要不要跟他直接談？要什麼樣的內容？",
+      "choices": [
+        { "text": "可以。先準備具體的事實、影響與你的請求，選安靜、私下的時間；談完先聽對方回應，再確認雙方同意的下一步與時程。", "effect": { "satisfaction": 10, "professional": 10, "friendly": 8 }, "mood": "happy", "next": "n4", "sop": "conflict-mediation" },
+        { "text": "直接講完東西，算了。", "effect": { "satisfaction": 4, "professional": -12, "friendly": 6 }, "mood": "happy", "next": "n4", "sop": "conflict-mediation" },
+        { "text": "你自己看著辦。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": "n4" },
+        { "text": "那我幫你推他。", "effect": { "satisfaction": -16, "professional": -12, "friendly": -15 }, "mood": "angry", "next": "n4" }
+      ]
+    },
+    "n3b": {
+      "customer": "他可能會當場炸毛，你怎麼辦？",
+      "choices": [
+        { "text": "我們先約一個冷靜的時間與地點，準備開場白與時間限制；如果對方情緒升高，我可以先停下來，必要時請主持或相關人員介入。", "effect": { "satisfaction": 8, "professional": 12, "friendly": 6 }, "mood": "neutral", "next": "n4", "sop": "conflict-mediation" },
+        { "text": "你硬說下去，證明你們不對。", "effect": { "satisfaction": 3, "professional": -14, "friendly": 4 }, "mood": "happy", "next": "n4" },
+        { "text": "看運氣。", "effect": { "satisfaction": -6, "professional": -5, "friendly": -5 }, "mood": "worried", "next": "n4" },
+        { "text": "那就讓他炸，反正他很差。", "effect": { "satisfaction": -18, "professional": -15, "friendly": -15 }, "mood": "angry", "next": "n4" }
+      ]
+    },
+    "n4": {
+      "customer": "好，那我明天中午跟他談。如果他不理我，怎麼辦？",
+      "choices": [
+        { "text": "先給他一個具體的對話機會；如果他不理或情況惡化，我會幫你依公司流程找主管或相關人員，並記錄你想表達的重點。", "effect": { "satisfaction": 10, "professional": 12, "friendly": 8 }, "mood": "happy", "next": null, "sop": "conflict-mediation" },
+        { "text": "他不理就趕快去找老闈，全部說一遍。", "effect": { "satisfaction": 4, "professional": -14, "friendly": 4 }, "mood": "happy", "next": null },
+        { "text": "應該會理你。", "effect": { "satisfaction": -8, "professional": -8, "friendly": -6 }, "mood": "worried", "next": null },
+        { "text": "那你自己想辦法。", "effect": { "satisfaction": -16, "professional": -12, "friendly": -14 }, "mood": "angry", "next": null }
+      ]
+    }
+  }
+}

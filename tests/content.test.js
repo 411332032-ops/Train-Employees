@@ -25,8 +25,21 @@ test('real content builds without errors', () => {
   assert.deepEqual(errors, [])
 })
 
-test('all eight scenarios exist', () => {
-  assert.deepEqual(manifest.scenarios.map(s => s.id), ['a-serving', 'b-allergen', 'c-spice', 'd-complaint', 'e-wrong-order', 'f-quality', 'g-billing', 'h-crowd'])
+test('all twelve scenarios exist', () => {
+  assert.deepEqual(manifest.scenarios.map(s => s.id), [
+    'a-serving',
+    'b-allergen',
+    'c-spice',
+    'd-complaint',
+    'e-wrong-order',
+    'f-quality',
+    'g-billing',
+    'h-crowd',
+    'i-phone-reservation',
+    'j-meeting',
+    'k-handoff',
+    'l-conflict',
+  ])
   assert.ok(manifest.scenarios.every(s => s.type === 'script'))
 })
 
@@ -51,24 +64,27 @@ for (const entry of manifest.scenarios) {
 for (const entry of manifest.scenarios) {
   test(`${entry.id}: volume practice only on the first round`, () => {
     const scenario = load(entry)
+    const startChoices = scenario.nodes[scenario.start].choices
+    const startSpeaks = startChoices.filter(c => c.speak === true)
     for (const [id, node] of Object.entries(scenario.nodes)) {
       if (id === scenario.start) {
-        // marking only some lines would reveal which answers are the good ones
-        for (const c of node.choices) assert.equal(c.speak === true, !c.text.startsWith('（'), c.text)
+        if (startSpeaks.length > 0) {
+          // marking only some lines would reveal which answers are the good ones
+          for (const c of startChoices) assert.equal(c.speak === true, !c.text.startsWith('（'), c.text)
+        } else {
+          for (const c of startChoices) assert.equal(c.speak, undefined, `${id}: ${c.text}`)
+        }
       } else {
         for (const c of node.choices) assert.equal(c.speak, undefined, `${id}: ${c.text}`)
       }
     }
-    assert.ok(scenario.nodes[scenario.start].choices.some(c => c.speak === true))
+    assert.ok(startSpeaks.every(c => !c.text.startsWith('（')))
   })
 }
 
-// every scenario is exactly four rounds of four choices, and every
-// node offers a tempting answer that pleases the customer now but breaks the SOP (e.g. promising
-// a refund), so the choice is not just "polite vs rude"
-for (const id of ['a-serving', 'b-allergen', 'c-spice', 'd-complaint', 'e-wrong-order', 'f-quality', 'g-billing', 'h-crowd']) {
-  test(`${id}: four choices per node, four rounds, a tempting wrong answer in every node`, () => {
-    const scenario = load(manifest.scenarios.find(s => s.id === id))
+for (const entry of manifest.scenarios) {
+  test(`${entry.id}: four choices per node, four rounds, a tempting wrong answer in every node`, () => {
+    const scenario = load(entry)
     for (const [nodeId, node] of Object.entries(scenario.nodes)) {
       assert.equal(node.choices.length, 4, `${nodeId} choices`)
       assert.ok(

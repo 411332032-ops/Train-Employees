@@ -1,0 +1,115 @@
+/* =========================================================
+   Smaregi 日系暖白餐飲風 — 全站覆蓋樣式 (直接貼在 style.css 最下方)
+   ========================================================= */
+:root {
+  --bg-warm: #FAF8F5;        /* 頁面底色：日系米白紙質感 */
+  --card-white: #FFFFFF;     /* 卡片底色：純白 */
+  --surface-sub: #F3EFEA;    /* 次要底色：燕麥暖灰（用於對話氣泡、標籤底） */
+  --text-dark: #2C2520;      /* 主文字：深烘焙咖啡棕（比純黑更柔和） */
+  --text-muted: #786D65;     /* 次要文字：暖灰棕 */
+  --brand-orange: #D95D39;   /* 主色：餐飲赤陶暖橘 */
+  --brand-hover: #C04B29;    /* 按鈕懸停深橘 */
+  --border-warm: #E6DFD5;    /* 邊框：淺亞麻線條 */
+  --badge-ok-bg: #EBF5EE;    /* 通過/安撫成功：鼠尾草綠底 */
+  --badge-ok-text: #2E6F40;  /* 通過文字 */
+  --badge-warn-bg: #FDF0EC;  /* 失誤/怒氣上升：暖紅底 */
+  --badge-warn-text: #B83A24;/* 失誤文字 */
+}
+
+/* 1. 全站基礎字體與背景 */
+body {
+  background-color: var(--bg-warm) !important;
+  color: var(--text-dark) !important;
+  font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  line-height: 1.65;
+  letter-spacing: 0.02em;
+  margin: 0;
+  padding: 24px 16px;
+}
+
+/* 2. 卡片與主要容器（關卡卡、對話框、結算總表） */
+main, .container, .card, .result-card, .stage-card, section {
+  background: var(--card-white) !important;
+  border: 1px solid var(--border-warm) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 3px 14px rgba(44, 37, 32, 0.04) !important;
+  padding: 24px !important;
+  max-width: 680px;
+  margin: 0 auto 18px auto;
+}
+
+/* 3. 標題與段落層次 */
+h1, h2, h3 {
+  color: var(--text-dark) !important;
+  font-weight: 700;
+  margin-top: 0;
+}
+p, li, span {
+  color: var(--text-muted);
+}
+
+/* 4. 按鈕設計（溫暖厚實、圓潤好點擊） */
+button, .btn, a.button {
+  background: var(--brand-orange) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 11px 22px !important;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(217, 93, 57, 0.25) !important;
+  transition: all 0.18s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+button:hover, .btn:hover, a.button:hover {
+  background: var(--brand-hover) !important;
+  transform: translateY(-1px);
+}
+
+/* 次要按鈕或對話選項卡（白底暖框，滑過變燕麥色） */
+.option-btn, .choice, .secondary-btn {
+  background: var(--card-white) !important;
+  color: var(--text-dark) !important;
+  border: 1.5px solid var(--border-warm) !important;
+  box-shadow: none !important;
+  text-align: left;
+  width: 100%;
+  margin-bottom: 10px;
+}
+.option-btn:hover, .choice:hover {
+  background: var(--surface-sub) !important;
+  border-color: var(--brand-orange) !important;
+}
+
+/* 5. 進度條與怒氣條（細緻圓管風格） */
+progress, .progress-bar, .anger-bar {
+  height: 10px !important;
+  border-radius: 999px !important;
+  background: var(--surface-sub) !important;
+  border: none !important;
+  overflow: hidden;
+}
+progress::-webkit-progress-value {
+  background: var(--brand-orange) !important;
+  border-radius: 999px;
+}
+
+/* 6. 徽章與狀態標籤（取代高飽和亮綠/亮紅） */
+.badge-success, .pass, .good {
+  background: var(--badge-ok-bg) !important;
+  color: var(--badge-ok-text) !important;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.badge-danger, .fail, .bad {
+  background: var(--badge-warn-bg) !important;
+  color: var(--badge-warn-text) !important;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13px;
+}

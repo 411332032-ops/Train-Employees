@@ -164,3 +164,18 @@
 }
 
 .hero .prose { max-width: 36em; margin: 0 auto; }
+
+/* 知識庫：考點標籤 + 跳轉關卡 */
+.kb { display: grid; gap: 16px; }
+@media (min-width: 900px) { .kb { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+.kb__item { display: flex; flex-direction: column; padding: 26px 24px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); scroll-margin-top: 88px; }
+.kb__item:target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-line); }
+.kb__item h3 { margin: 12px 0 8px; font-size: 1.15rem; }
+.kb__item p { margin: 0 0 0.8em; line-height: 1.85; }
+.kb__tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px 3px 9px; font-size: 0.8rem; font-weight: 700; border-radius: var(--radius-pill); }
+.kb__tag--warn { color: var(--bad-text); background: var(--bad-soft); border: 1px solid var(--bad-line); }
+.kb__tag--tip { color: var(--accent-dark); background: var(--accent-soft); border: 1px solid var(--accent-line); }
+.kb .icon, .kb__quest-label .icon { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.kb__quest { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
+.kb__quest-label { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.kb__quest-links { display: flex; flex-wrap: wrap; gap: 8px; }

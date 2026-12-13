@@ -93,3 +93,9 @@ test('verdict has three distinct bands split at average 80 and 50', () => {
   assert.notEqual(verdict(avg(80)), verdict(avg(79)))
   assert.notEqual(verdict(avg(50)), verdict(avg(49)))
 })
+
+test('bestPath follows the highest-scoring choices from start to the ending', async () => {
+  const { bestPath, bestChoiceAt } = await import('../js/engine.js')
+  assert.deepEqual(bestPath(sc), [{ nodeId: 'n1', choiceIndex: 1 }, { nodeId: 'n3', choiceIndex: 0 }])
+  assert.equal(bestChoiceAt(sc, 'n1'), 1)
+})

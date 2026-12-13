@@ -1,5 +1,6 @@
 import { loadCatalog, loadSop } from './content.js'
-import { replay, starRating, verdict } from './engine.js'
+import { replay, starRating, verdict, bestPath, bestChoiceAt } from './engine.js'
+import { aboutLink } from './knowledge.js'
 import { getBestStars, saveBestStars } from './storage.js'
 
 const root = document.getElementById('result')
@@ -220,6 +221,84 @@ function buildTimeline(session, scenario, sopList) {
   return list
 }
 
+function renderModel(scenario, session) {
+  const panel = el('section', 'result-panel result-panel--model')
+  panel.append(el('h2', null, '標準應對示範'))
+  panel.append(el('p', 'section__hint', '依最佳路徑整理的滿分應對，可以直接對照自己的回答，邊看邊練習說出口。'))
+
+  const list = el('ol', 'model')
+  bestPath(scenario).forEach(({ nodeId, choiceIndex }, index) => {
+    const node = scenario.nodes[nodeId]
+    const mine = session.history.some(h => h.nodeId === nodeId && h.choiceIndex === choiceIndex)
+    const item = el('li', 'model__item')
+    const head = el('div', 'model__head')
+    head.append(el('span', 'model__round', `第 ${index + 1} 輪`))
+    if (mine) head.append(el('span', 'model__match', '你也這樣回答'))
+    item.append(head, el('p', 'model__customer', `客人：${node.customer}`), el('p', 'model__reply', node.choices[choiceIndex].text))
+    list.append(item)
+  })
+  panel.append(list)
+  return panel
+}
+
+function buildReport(scenario, session, total, grade, stars) {
+  const lines = [
+    '【外場新人 RPG 訓練成績單】',
+    `關卡：${scenario.title}`,
+    `總分：${total} / 300（${stars} 顆星）`,
+    `等級評價：${grade} 級・${resultTitle(scenario, grade)}`,
+    `能力表現：滿意度 ${session.scores.satisfaction}、專業度 ${session.scores.professional}、親切度 ${session.scores.friendly}`,
+    '',
+    '待改進重點：',
+  ]
+  const misses = session.history
+    .map((entry, index) => ({ entry, index, choice: scenario.nodes[entry.nodeId].choices[entry.choiceIndex] }))
+    .filter(({ choice }) => classify(choice).miss)
+  if (!misses.length) lines.push('本次沒有踩雷的回應，繼續保持！')
+  for (const { entry, index, choice } of misses) {
+    const better = scenario.nodes[entry.nodeId].choices[bestChoiceAt(scenario, entry.nodeId)]
+    lines.push(`第 ${index + 1} 輪`, `   你說：${choice.text}`, `   建議說：${better.text}`)
+  }
+  return lines.join('\n')
+}
+
+let toastTimer
+function showToast(message) {
+  let toast = document.getElementById('toast')
+  if (!toast) {
+    toast = el('div', 'toast')
+    toast.id = 'toast'
+    toast.setAttribute('role', 'status')
+    document.body.append(toast)
+  }
+  toast.textContent = message
+  toast.classList.add('toast--show')
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => toast.classList.remove('toast--show'), 2800)
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    const area = el('textarea')
+    area.value = text
+    area.setAttribute('readonly', '')
+    area.style.cssText = 'position:fixed;top:-100px;opacity:0'
+    document.body.append(area)
+    area.select()
+    let ok = false
+    try {
+      ok = document.execCommand('copy')
+    } catch {
+      ok = false
+    }
+    area.remove()
+    return ok
+  }
+}
+
 function renderHero(scenario, stars, total, previousBest, summary) {
   const hero = el('section', 'result-hero')
   hero.append(el('p', 'result__kicker', scenario.title))
@@ -290,11 +369,19 @@ async function start() {
   review.append(buildTimeline(session, item.scenario, catalog.sop))
   report.append(review)
 
+  report.append(renderModel(item.scenario, session))
+
   const actions = el('div', 'actions')
-  actions.append(link(`play.html?id=${encodeURIComponent(id)}`, 'btn', '重玩這關'))
+  const copy = el('button', 'btn', '一鍵複製訓練成績單')
+  copy.type = 'button'
+  copy.addEventListener('click', async () => {
+    const text = buildReport(item.scenario, session, total, gradeForTotal(total), stars)
+    showToast((await copyText(text)) ? '已複製成績單，可直接貼給店長！' : '複製失敗，請手動選取文字後複製。')
+  })
+  actions.append(copy, link(`play.html?id=${encodeURIComponent(id)}`, 'btn', '重玩這關'))
   const next = catalog.items.slice(index + 1).find(i => i.scenario)
   if (next) actions.append(link(`play.html?id=${encodeURIComponent(next.meta.id)}`, 'btn', '下一關 →'))
-  actions.append(link('index.html', 'btn btn--ghost', '回關卡地圖'))
+  actions.append(link(aboutLink(id), 'btn btn--ghost', '回知識庫複習'), link('index.html', 'btn btn--ghost', '回關卡地圖'))
   report.append(actions)
 
   root.replaceChildren(report)

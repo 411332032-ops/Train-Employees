@@ -179,3 +179,26 @@
 .kb__quest { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
 .kb__quest-label { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
 .kb__quest-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* 照片：環境兩張並排、餐點四張一排，統一裁切比例 */
+.band--photos { padding-bottom: 0; }
+.photo-row, .photo-grid { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.photo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 900px) {
+  .photo-row { gap: 24px; }
+  .photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+}
+@media (max-width: 560px) { .photo-row { grid-template-columns: 1fr; } }
+.photo { margin: 0; }
+.photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--sunken); border-radius: var(--radius); }
+.photo--food img { aspect-ratio: 4 / 5; }
+.photo figcaption { margin-top: 10px; font-size: 0.9rem; line-height: 1.6; text-align: center; color: var(--muted); }
+
+/* 餐點四張合成一塊：圓角外框、照片之間只留細縫 */
+.photo-grid--joined { gap: 4px; overflow: hidden; border-radius: var(--radius); background: var(--card); }
+.photo-grid--joined .photo img { height: 100%; border-radius: 0; }
+@media (min-width: 900px) {
+  .photo-grid--joined { gap: 4px; }
+  .photo-grid--joined .photo--food img { aspect-ratio: 3 / 4; }
+}

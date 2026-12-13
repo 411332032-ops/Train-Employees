@@ -65,7 +65,7 @@
   font-weight: 700;
   color: var(--accent-dark);
   background: var(--accent-soft);
-  border: 1px solid #fed7aa;
+  border: 1px solid var(--accent-line);
   border-radius: var(--radius-pill);
   white-space: nowrap;
 }
@@ -181,13 +181,13 @@
 
 .timeline__item--good .timeline__marker {
   color: var(--good-text);
-  background: #f0fdf4;
-  border-color: #bbf7d0;
+  background: var(--good-soft);
+  border-color: var(--good-line);
 }
 .timeline__item--bad .timeline__marker {
   color: var(--bad-text);
-  background: #fef2f2;
-  border-color: #fecaca;
+  background: var(--bad-soft);
+  border-color: var(--bad-line);
 }
 
 .timeline__body { min-width: 0; padding: 2px 0; }
@@ -210,13 +210,13 @@
 }
 .timeline__label--good {
   color: var(--good-text);
-  background: #f0fdf4;
-  border-color: #bbf7d0;
+  background: var(--good-soft);
+  border-color: var(--good-line);
 }
 .timeline__label--bad {
   color: var(--bad-text);
-  background: #fef2f2;
-  border-color: #fecaca;
+  background: var(--bad-soft);
+  border-color: var(--bad-line);
 }
 .timeline__label--neutral {
   color: var(--muted);
@@ -252,7 +252,7 @@
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--accent-dark);
-  background: #ffffff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   cursor: pointer;
@@ -284,8 +284,8 @@
   border-radius: var(--radius-pill);
   font-variant-numeric: tabular-nums;
 }
-.timeline__delta--pos { color: var(--good-text); background: #f0fdf4; }
-.timeline__delta--neg { color: var(--bad-text); background: #fef2f2; }
+.timeline__delta--pos { color: var(--good-text); background: var(--good-soft); }
+.timeline__delta--neg { color: var(--bad-text); background: var(--bad-soft); }
 .timeline__delta--flat { color: var(--muted); }
 
 .timeline__pick {
@@ -309,7 +309,7 @@
   font-size: 0.8rem;
   color: var(--accent-dark);
   background: var(--accent-soft);
-  border: 1px solid #fed7aa;
+  border: 1px solid var(--accent-line);
   border-radius: var(--radius-sm);
   cursor: pointer;
 }
@@ -356,6 +356,12 @@
   --muted: #64748B;
   --primary: #EA580C; /* 餐飲溫暖橘，若喜歡科技藍可改 #2563EB */
   --border: #E2E8F0;
+  /* 結算頁狀態色（style.css 會覆寫成暖色） */
+  --accent-line: #fed7aa;
+  --good-soft: #f0fdf4;
+  --good-line: #bbf7d0;
+  --bad-soft: #fef2f2;
+  --bad-line: #fecaca;
 }
 
 body {
@@ -372,14 +378,14 @@ main, .container, .card, .result-box, section {
   background: var(--card) !important;
   border: 1px solid var(--border) !important;
   border-radius: 16px !important;
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04) !important;
+  box-shadow: var(--shadow) !important;
   padding: 24px !important;
   max-width: 680px;
   margin: 0 auto 20px auto;
 }
 
 /* 標題與次要文字層次 */
-h1, h2, h3 { color: #0F172A !important; font-weight: 700; margin-top: 0; }
+h1, h2, h3 { color: var(--ink) !important; font-weight: 700; margin-top: 0; }
 p, li { color: var(--muted); }
 
 /* 統一按鈕樣式（去掉厚重陰影與粗黑框） */
@@ -402,6 +408,6 @@ progress, .progress-bar {
   height: 10px !important;
   border-radius: 999px !important;
   overflow: hidden;
-  background: #F1F5F9 !important;
+  background: var(--sunken) !important;
   border: none !important;
 }

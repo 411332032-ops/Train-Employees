@@ -24,4 +24,9 @@
   --text: var(--ink);
   --primary: var(--accent);
   --border: var(--line);
+  --accent-line: #F2C9BB;  /* 主色淡邊線 */
+  --good-soft: #EBF5EE;    /* 通過淡底：鼠尾草綠 */
+  --good-line: #C9E2D0;
+  --bad-soft: #FDF0EC;     /* 失誤淡底：暖紅 */
+  --bad-line: #F0CFC7;
 }

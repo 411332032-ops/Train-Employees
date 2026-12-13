@@ -182,9 +182,9 @@
 
 /* 照片：小而簡單，環境兩張並排、餐點四張同一行 */
 .band--photos { padding-bottom: 0; }
-.photo-row, .photo-grid { display: grid; gap: 10px; max-width: 640px; margin: 0 auto; padding: 0; list-style: none; }
+.photo-row, .photo-grid { display: grid; gap: 10px; max-width: 440px; margin: 0 auto; padding: 0; list-style: none; }
 .photo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 560px; gap: 8px; }
+.photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 320px; gap: 6px; }
 .photo { margin: 0; }
 .photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--sunken); border-radius: var(--radius-sm); }
 .photo--food img { aspect-ratio: 1; }

@@ -222,7 +222,7 @@ function buildTimeline(session, scenario, sopList) {
 
 function renderHero(scenario, stars, total, previousBest, summary) {
   const hero = el('section', 'result-hero')
-  hero.append(el('p', 'result__kicker', `${scenario.icon} ${scenario.title}`))
+  hero.append(el('p', 'result__kicker', scenario.title))
 
   const grade = gradeForTotal(total)
   const badge = el('div', 'level-badge', grade)

@@ -1,0 +1,179 @@
+/* 首頁與「關於季風沙丘」共用：自然系的段落、資訊卡與頁尾 */
+
+.eyebrow {
+  display: inline-block;
+  padding: 4px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border-radius: var(--radius-pill);
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 56px;
+}
+@media (min-width: 640px) {
+  .hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 36px; }
+}
+.hero h1 {
+  margin: 14px 0 12px;
+  font-size: clamp(1.7rem, 5.5vw, 2.35rem);
+  line-height: 1.4;
+}
+.hero__lead { margin: 0 0 24px; font-size: 1.02rem; line-height: 1.85; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero__art {
+  overflow: hidden;
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.hero__art svg { display: block; width: 100%; height: auto; }
+.turbine__blades { animation: spin 28s linear infinite; }
+.turbine__blades--small { animation-duration: 22s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 段落 */
+.section { margin-bottom: 56px; }
+.section__head { margin-bottom: 20px; }
+.section__head h2 { margin: 10px 0 6px; font-size: clamp(1.35rem, 4.5vw, 1.7rem); line-height: 1.4; }
+.section__head p { margin: 0; line-height: 1.8; }
+
+.prose p { margin: 0 0 1em; line-height: 1.95; }
+.prose p:last-child { margin-bottom: 0; }
+
+/* 特色卡 */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+.feature {
+  padding: 24px 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.feature__no {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.feature h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.feature p { margin: 0; font-size: 0.92rem; line-height: 1.8; }
+.section__more { margin: 20px 0 0; }
+
+/* 店家資訊卡：標籤 + 一列一項的資訊 */
+.venue {
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.venue__top { padding: 26px 24px 18px; }
+.venue__top h2 { margin: 0 0 4px; font-size: 1.35rem; line-height: 1.4; }
+.venue__sub { margin: 0 0 14px; font-size: 0.9rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tag {
+  padding: 3px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border-radius: var(--radius-pill);
+}
+.venue__rows { margin: 0; padding: 0 24px; }
+.venue__row {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.venue__row dt { font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+.venue__row dd { margin: 0; color: var(--ink); line-height: 1.7; }
+.venue__row dd small { display: block; margin-top: 2px; color: var(--muted); }
+.venue__actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 18px 24px 24px; border-top: 1px solid var(--line); }
+
+/* 數字重點 */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.stat {
+  padding: 18px 16px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.stat__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent);
+}
+.stat__label { font-size: 0.8rem; color: var(--muted); }
+
+/* 提醒清單 */
+.notes { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.notes li {
+  position: relative;
+  padding: 14px 16px 14px 44px;
+  line-height: 1.75;
+  background: var(--sunken);
+  border-radius: var(--radius-sm);
+}
+.notes li::before {
+  content: "";
+  position: absolute;
+  top: 1.35em;
+  left: 18px;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+/* 行動呼籲 */
+.cta-band {
+  padding: 32px 24px;
+  text-align: center;
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+}
+.cta-band h2 { margin: 0 0 8px; font-size: 1.35rem; }
+.cta-band p { margin: 0 0 18px; }
+
+/* 資料來源與頁尾 */
+.sources { margin: 0; padding-left: 1.2em; font-size: 0.85rem; line-height: 1.9; }
+.sources a { color: var(--accent-dark); }
+.site-footer {
+  margin-top: 56px;
+  padding-top: 24px;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+.site-footer p { margin: 0; }
+
+.page-title { margin: 14px 0 12px; font-size: clamp(1.7rem, 5.5vw, 2.35rem); line-height: 1.4; }
+.sources__title { margin: 0 0 8px; font-size: 1.05rem; }

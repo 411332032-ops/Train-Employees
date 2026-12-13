@@ -25,7 +25,7 @@
 a.card:hover {
   transform: translateY(-2px);
   border-color: var(--accent-line);
-  box-shadow: 0 6px 16px rgba(44, 37, 32, 0.07);
+  box-shadow: 0 6px 16px rgba(90, 70, 40, 0.1);
 }
 a.card:hover .card__cta { background: var(--accent-dark); }
 
@@ -49,9 +49,16 @@ a.card:hover .card__cta { background: var(--accent-dark); }
 .card__level { color: var(--accent-dark); background: var(--accent-soft); }
 .card__tag { color: var(--muted); background: var(--sunken); }
 
-.card__faces { display: flex; gap: 8px; align-items: center; font-size: 2.8rem; line-height: 1; }
-.card__icon { font-size: 2rem; }
-.card__customer { display: inline-block; }
+.card__icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border-radius: 50%;
+}
+.card__icon .icon { width: 28px; height: 28px; }
 .card__title { margin: 12px 0 0; font-size: 1.1rem; }
 .card__stars { margin: 8px 0 16px; font-size: 1.1rem; letter-spacing: 0.1em; color: var(--gold); }
 .card__status { margin: 12px 0 0; font-size: 0.85rem; color: var(--muted); }

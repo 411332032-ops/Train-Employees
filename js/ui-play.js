@@ -1,6 +1,6 @@
 import { loadCatalog, loadSop } from './content.js'
 import { createSession, getNode, choose } from './engine.js'
-import { MOOD_EMOJI } from './moods.js'
+import { moodFace } from './icons.js'
 import { startMic } from './mic.js'
 import { createDetector, dbToFraction, spokenLine } from './volume.js'
 
@@ -81,7 +81,7 @@ function buildStage(scenario) {
     sop: el('details', 'sop'),
     sopBody: el('pre', 'sop__body'),
     sopSource: el('p', 'sop__source'),
-    sopSummary: el('summary', null, '💡 SOP 錦囊'),
+    sopSummary: el('summary', null, 'SOP 錦囊'),
     finish: el('div', 'finish'),
     announce: el('div', 'visually-hidden'),
     voice: el('div', 'voice-host'),
@@ -92,7 +92,7 @@ function buildStage(scenario) {
   ui.announce.setAttribute('aria-live', 'polite')
 
   const label = el('div', 'meter__label')
-  label.append(el('span', null, '❤ 顧客滿意度'), ui.value)
+  label.append(el('span', null, '顧客滿意度'), ui.value)
   const track = el('div', 'meter__track')
   track.append(ui.fill)
   ui.meter.append(label, track)
@@ -100,7 +100,7 @@ function buildStage(scenario) {
 
   const visual = el('section', 'panel visual')
   visual.append(
-    el('p', 'scene-title', `${scenario.icon} ${scenario.title}`),
+    el('p', 'scene-title', scenario.title),
     el('p', 'customer-name', scenario.customer.name),
     ui.face,
     ui.bubble,
@@ -119,7 +119,7 @@ function buildStage(scenario) {
 }
 
 function render(ui, session) {
-  ui.face.textContent = MOOD_EMOJI[session.mood]
+  ui.face.replaceChildren(moodFace(session.mood))
   ui.face.className = `customer-face mood-${session.mood}`
   const { satisfaction } = session.scores
   ui.fill.style.width = `${satisfaction}%`
@@ -154,7 +154,7 @@ const VOICE_STATUS = {
   calibrating: ['先安靜一下，正在量環境音量…', ''],
   silent: ['請開口，大聲唸出上面的句子', ''],
   quiet: ['音量太小聲，請大聲一點！', 'warn'],
-  ok: ['👍 音量 OK！', 'ok'],
+  ok: ['音量 OK！', 'ok'],
   timeout: ['還是太小聲了，要再試一次嗎？', 'warn'],
 }
 
@@ -183,7 +183,7 @@ function buildVoicePanel(text) {
   meter.append(panel.fill, panel.mark)
   const actions = el('div', 'voice__actions')
   actions.append(panel.retry, panel.skip)
-  panel.root.append(el('p', 'voice__title', '🎤 請大聲唸出這句話'), el('p', 'voice__line', `「${text}」`), meter, panel.status, actions)
+  panel.root.append(el('p', 'voice__title', '請大聲唸出這句話'), el('p', 'voice__line', `「${text}」`), meter, panel.status, actions)
   return panel
 }
 
@@ -274,7 +274,7 @@ function play(scenario, sopList) {
       ui.sopBody.textContent = 'SOP 載入失敗。'
       ui.sopSource.textContent = ''
     }
-    ui.sopSummary.replaceChildren(`💡 SOP 錦囊：${entry.title}`)
+    ui.sopSummary.replaceChildren(`SOP 錦囊：${entry.title}`)
     if (entry.draft) ui.sopSummary.append(' ', el('span', 'badge-draft', '待確認'))
     ui.sop.hidden = false
     ui.sop.open = open

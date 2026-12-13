@@ -1,6 +1,6 @@
 import { loadCatalog } from './content.js'
 import { getBestStars } from './storage.js'
-import { MOOD_EMOJI } from './moods.js'
+import { scenarioIcon } from './icons.js'
 
 const mapEl = document.getElementById('map')
 
@@ -30,13 +30,9 @@ function renderCard(item, index) {
   if (meta.tag) tags.append(el('span', 'card__tag', meta.tag))
   card.append(tags)
 
-  const faces = el('div', 'card__faces')
-  faces.append(el('span', 'card__icon', meta.icon))
-  const mood = scenario?.customer.mood
-  const customer = el('span', `card__customer${mood ? ` mood-${mood}` : ''}`, mood ? MOOD_EMOJI[mood] : '🤖')
-  customer.setAttribute('aria-hidden', 'true')
-  faces.append(customer)
-  card.append(faces)
+  const badge = el('div', 'card__icon')
+  badge.append(scenarioIcon(meta.id))
+  card.append(badge)
 
   card.append(el('h2', 'card__title', meta.title))
 

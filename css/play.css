@@ -17,11 +17,14 @@
 .scene-title { margin: 0 0 4px; font-size: 0.9rem; color: var(--muted); font-weight: 400; }
 .customer-name { margin: 0; font-size: 1.2rem; color: var(--ink); font-weight: 700; }
 .customer-face {
-  margin: 8px 0;
-  font-size: clamp(4.5rem, 16vw, 6.5rem);
-  line-height: 1.1;
+  width: 104px;
+  height: 104px;
+  margin: 12px 0;
+  color: var(--accent-dark);
   transform-origin: 50% 90%;
 }
+.customer-face .face { display: block; width: 100%; height: 100%; }
+.customer-face .face circle:first-child { fill: var(--sunken); }
 
 .bubble {
   position: relative;

@@ -1,38 +1,42 @@
 :root {
-  /* 日系暖白餐飲風色票 */
-  --bg: #FAF8F5;
-  --card: #FFFFFF;
-  --sunken: #F3EFEA;
-  --ink: #2C2520;
-  --muted: #6E6259;
-  --line: #E6DFD5;
-  --line-strong: #D3C7B4;
+  /* 自然系：沙丘的暖沙色 + 低彩度、淺淺的灰藍綠 */
+  --bg: #F6F1E7;
+  --card: #FFFDF9;
+  --sunken: #EEE7D9;
+  --ink: #3A332B;
+  --muted: #6B6054;
+  --line: #E4DAC7;
+  --line-strong: #CFC2A8;
 
-  --accent: #D95D39;
-  --accent-dark: #C24B29;
-  --accent-deep: #A63D1F;
-  --accent-soft: #FDF0EC;
-  --accent-line: #F2C9BB;
-  --gold: #C98A2B;
+  --accent: #4E7777;
+  --accent-dark: #3C5F60;
+  --accent-deep: #2F4B4C;
+  --accent-soft: #EBF0ED;
+  --accent-line: #CBD9D5;
+  --gold: #C08A3E;
+  --sand: #E7DCC3;
+  --sand-deep: #D9C9A8;
+  --sun: #F1D49A;
 
-  --good: #2E6F40;
-  --good-text: #2E6F40;
-  --good-soft: #EBF5EE;
-  --good-line: #C9E2D0;
-  --bad: #B83A24;
-  --bad-text: #B83A24;
-  --bad-soft: #FDF0EC;
-  --bad-line: #F0CFC7;
+  --good: #3E7A4F;
+  --good-text: #2F6240;
+  --good-soft: #E8F1E6;
+  --good-line: #C6DCC3;
+  --bad: #B5503A;
+  --bad-text: #A2432F;
+  --bad-soft: #F8E9E3;
+  --bad-line: #EBC9BD;
 
   --draft-text: #6B4A1C;
   --draft-bg: #F8EBCB;
   --draft-line: #E8CF94;
 
-  --radius: 16px;
-  --radius-sm: 12px;
+  --radius: 20px;
+  --radius-sm: 14px;
   --radius-pill: 999px;
-  --shadow: 0 2px 8px rgba(44, 37, 32, 0.04);
+  --shadow: 0 6px 24px rgba(90, 70, 40, 0.06);
   --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-display: "LXGW WenKai TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", serif;
 }
 
 * { box-sizing: border-box; }
@@ -51,6 +55,7 @@ body {
 }
 
 h1, h2, h3 {
+  font-family: var(--font-display);
   color: var(--ink);
   font-weight: 700;
 }
@@ -73,13 +78,25 @@ h1, h2, h3 {
 }
 .topbar__brand {
   margin: 0;
-  font-size: 1.1rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   color: var(--ink);
   text-decoration: none;
 }
-.page-intro { margin: 0 0 24px; }
+.topbar__nav { display: flex; gap: 6px; }
+.topbar__nav a {
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.topbar__nav a:hover { color: var(--ink); background: var(--sunken); }
+.topbar__nav a[aria-current="page"] { color: var(--accent-dark); background: var(--accent-soft); }
 
 .btn {
   display: inline-flex;
@@ -148,5 +165,7 @@ h1, h2, h3 {
 }
 
 @media (max-width: 480px) {
-  .topbar__brand { font-size: 1rem; }
+  .topbar { flex-wrap: wrap; }
+  .topbar__brand { font-size: 1.05rem; }
+  .topbar__nav a { padding: 6px 10px; }
 }

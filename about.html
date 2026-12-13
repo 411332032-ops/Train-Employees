@@ -37,23 +37,41 @@
           </div>
           <div class="hero__art">
             <svg viewBox="0 0 400 300" role="img" aria-label="海風、風車與沙丘的插畫" xmlns="http://www.w3.org/2000/svg">
-            <rect width="400" height="300" fill="var(--accent-soft)"/>
-            <circle cx="306" cy="78" r="32" fill="var(--sun)"/>
-            <path d="M0 176 Q50 168 100 176 T200 176 T300 176 T400 176 V232 H0Z" fill="var(--accent-line)"/>
-            <path d="M20 192 Q40 187 60 192 M150 200 Q170 195 190 200 M270 190 Q290 185 310 190" stroke="var(--card)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
-            <path d="M0 228 C60 204 120 214 190 232 S330 238 400 214 V300 H0Z" fill="var(--sand)"/>
-            <path d="M108 226 L112 108" stroke="var(--card)" stroke-width="4" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color:var(--accent-line)"/>
+                <stop offset="1" style="stop-color:var(--accent-soft)"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="300" fill="url(#sky)"/>
+            <circle cx="312" cy="74" r="46" fill="var(--sun)" opacity="0.35"/>
+            <circle cx="312" cy="74" r="30" fill="var(--sun)"/>
+            <g fill="var(--card)" opacity="0.85">
+              <ellipse cx="70" cy="52" rx="34" ry="9"/><ellipse cx="96" cy="44" rx="24" ry="8"/>
+              <ellipse cx="214" cy="92" rx="28" ry="7"/><ellipse cx="236" cy="86" rx="18" ry="6"/>
+            </g>
+            <path d="M150 62q5-5 10 0q5-5 10 0M186 40q4-4 8 0q4-4 8 0" stroke="var(--accent-dark)" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.55"/>
+            <path d="M0 168Q50 160 100 168T200 168T300 168T400 168V240H0Z" fill="var(--sea)"/>
+            <path d="M0 186Q50 180 100 186T200 186T300 186T400 186V240H0Z" fill="var(--sea-deep)" opacity="0.55"/>
+            <path d="M24 178q14-5 28 0M150 196q14-5 28 0M276 180q14-5 28 0M330 200q14-5 28 0" stroke="var(--card)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.75"/>
+            <path d="M0 226C60 200 130 210 200 230S340 236 400 210V300H0Z" fill="var(--sand)"/>
+            <path d="M108 226L112 108" stroke="var(--card)" stroke-width="4" stroke-linecap="round"/>
             <g class="turbine__blades" style="transform-origin:112px 106px">
-              <path d="M112 106 L112 64 M112 106 L148 127 M112 106 L76 127" stroke="var(--card)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M112 106L112 64M112 106L148 127M112 106L76 127" stroke="var(--card)" stroke-width="4" stroke-linecap="round"/>
               <circle cx="112" cy="106" r="5" fill="var(--card)"/>
             </g>
-            <path d="M298 214 L300 150" stroke="var(--card)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M298 214L300 150" stroke="var(--card)" stroke-width="3" stroke-linecap="round"/>
             <g class="turbine__blades turbine__blades--small" style="transform-origin:300px 148px">
-              <path d="M300 148 L300 120 M300 148 L324 162 M300 148 L276 162" stroke="var(--card)" stroke-width="3" stroke-linecap="round"/>
+              <path d="M300 148L300 120M300 148L324 162M300 148L276 162" stroke="var(--card)" stroke-width="3" stroke-linecap="round"/>
               <circle cx="300" cy="148" r="3.5" fill="var(--card)"/>
             </g>
-            <path d="M0 262 C80 238 160 264 240 252 S360 244 400 258 V300 H0Z" fill="var(--sand-deep)"/>
-            <path d="M30 278 Q70 270 110 278 M220 280 Q270 270 320 280" stroke="var(--sand)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+            <path d="M190 238V214H244V238Z" fill="var(--card)"/>
+            <path d="M184 214L217 196L250 214Z" fill="var(--accent-dark)"/>
+            <rect x="198" y="220" width="12" height="11" rx="2" fill="var(--sun)"/>
+            <rect x="224" y="221" width="11" height="17" rx="2" fill="var(--sand-deep)"/>
+            <path d="M0 262C80 238 160 266 240 254S360 244 400 258V300H0Z" fill="var(--sand-deep)"/>
+            <path d="M52 280l3-13M58 280l-1-15M64 280l-4-11M330 276l3-13M336 276l-1-15M342 276l-4-11" stroke="var(--grass)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M120 284Q160 276 200 284M250 288Q290 280 330 288" stroke="var(--sand)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
           </svg>
           </div>
         </div>

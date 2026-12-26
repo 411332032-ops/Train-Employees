@@ -18,6 +18,8 @@ const SCENARIO_PATHS = {
   'k-handoff': [circle(12, 12, 9), 'M7.5 12h8', 'M12.5 8l4 4-4 4'],
   'l-conflict': ['M12 4v16', 'M7 20h10', 'M4 8h16', 'M4 8l-2 6h4z', 'M20 8l-2 6h4z'],
 }
+SCENARIO_PATHS['m-ai-complaint'] = SCENARIO_PATHS['d-complaint']
+SCENARIO_PATHS['n-ai-conflict'] = SCENARIO_PATHS['l-conflict']
 const FALLBACK_PATHS = [circle(12, 12, 8), 'M12 8v8', 'M8 12h8']
 
 // 64x64 face: a circle plus mood-specific features

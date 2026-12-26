@@ -25,6 +25,7 @@ test('each knowledge-base section links back to the scenarios that point at it',
 test('the model answer of every scenario never costs professionalism', () => {
   for (const id of ids) {
     const scenario = JSON.parse(readFileSync(`content/scenarios/${id}.json`, 'utf8'))
+    if (scenario.type === 'ai-chat') continue // no dialogue tree, so no model answer
     for (const { nodeId, choiceIndex } of bestPath(scenario)) {
       assert.ok((scenario.nodes[nodeId].choices[choiceIndex].effect?.professional ?? 0) >= 0, `${id}/${nodeId}`)
     }

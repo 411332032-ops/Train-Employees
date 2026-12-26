@@ -13,6 +13,8 @@ export const KNOWLEDGE = {
   'j-meeting': 'kb-team',
   'k-handoff': 'kb-team',
   'l-conflict': 'kb-team',
+  'm-ai-complaint': 'kb-crowd',
+  'n-ai-conflict': 'kb-team',
 }
 
 export const aboutLink = id => (KNOWLEDGE[id] ? `about.html#${KNOWLEDGE[id]}` : 'about.html')

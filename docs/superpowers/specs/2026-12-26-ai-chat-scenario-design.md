@@ -16,7 +16,7 @@
 
 **第一版包含**
 - Cloudflare Worker 代理（`worker/`），呼叫 Google Gemini API 免費額度。
-- 2 個 AI 情境：`ai-complaint`（改編自 `d-complaint`，顧客張大哥等餐太久）和 `ai-conflict`（改編自 `l-conflict`，同事周怡被當眾批評）。人設與 SOP 沿用現有內容，不新增 SOP。
+- 2 個 AI 情境（id 以 `m`、`n` 開頭，因為 manifest 依檔名排序，這樣 AI 關卡會排在 12 個選項式關卡之後）：`m-ai-complaint`（改編自 `d-complaint`，顧客張大哥等餐太久）和 `n-ai-conflict`（改編自 `l-conflict`，同事周怡被當眾批評）。人設與 SOP 沿用現有內容，不新增 SOP。
 - 演練畫面 `js/ui-chat.js`、API 封裝 `js/chat-api.js`、AI 版結算頁。
 - 驗證、測試與 README 說明。
 

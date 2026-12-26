@@ -9,6 +9,8 @@ import { createSession, choose, starRating } from '../js/engine.js'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const { manifest, errors } = buildManifest(root)
 const load = entry => JSON.parse(fs.readFileSync(path.join(root, entry.file), 'utf8'))
+const scripted = manifest.scenarios.filter(s => s.type === 'script')
+const aiScenarios = manifest.scenarios.filter(s => s.type === 'ai-chat')
 
 // every complete play-through as { choiceIndexes, session }
 function allPlaythroughs(scenario) {
@@ -25,7 +27,7 @@ test('real content builds without errors', () => {
   assert.deepEqual(errors, [])
 })
 
-test('all twelve scenarios exist', () => {
+test('all fourteen scenarios exist, the twelve scripted ones first', () => {
   assert.deepEqual(manifest.scenarios.map(s => s.id), [
     'a-serving',
     'b-allergen',
@@ -39,11 +41,24 @@ test('all twelve scenarios exist', () => {
     'j-meeting',
     'k-handoff',
     'l-conflict',
+    'm-ai-complaint',
+    'n-ai-conflict',
   ])
-  assert.ok(manifest.scenarios.every(s => s.type === 'script'))
+  assert.deepEqual(scripted.length, 12)
+  assert.deepEqual(aiScenarios.map(s => s.id), ['m-ai-complaint', 'n-ai-conflict'])
 })
 
-for (const entry of manifest.scenarios) {
+for (const entry of aiScenarios) {
+  test(`${entry.id}: AI scenario uses 5 rounds, an existing SOP and a valid mood`, () => {
+    const scenario = load(entry)
+    assert.equal(scenario.rounds, 5)
+    assert.ok(scenario.sop.every(id => manifest.sop.some(s => s.id === id)))
+    assert.ok(['happy', 'worried', 'angry', 'confused', 'neutral'].includes(scenario.customer.mood))
+    assert.equal(scenario.tag, 'AI 對話')
+  })
+}
+
+for (const entry of scripted) {
   test(`${entry.id}: shape of the dialogue tree`, () => {
     const scenario = load(entry)
     for (const [id, node] of Object.entries(scenario.nodes)) {
@@ -61,7 +76,7 @@ for (const entry of manifest.scenarios) {
   })
 }
 
-for (const entry of manifest.scenarios) {
+for (const entry of scripted) {
   test(`${entry.id}: volume practice only on the first round`, () => {
     const scenario = load(entry)
     const startChoices = scenario.nodes[scenario.start].choices
@@ -82,7 +97,7 @@ for (const entry of manifest.scenarios) {
   })
 }
 
-for (const entry of manifest.scenarios) {
+for (const entry of scripted) {
   test(`${entry.id}: four choices per node, four rounds, a tempting wrong answer in every node`, () => {
     const scenario = load(entry)
     for (const [nodeId, node] of Object.entries(scenario.nodes)) {

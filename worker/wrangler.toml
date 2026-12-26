@@ -1,10 +1,10 @@
 name = "train-employees-ai"
 main = "src/index.js"
-compatibility_date = "2026-12-01"
+compatibility_date = "2026-09-01"
 
 [vars]
 # The model is a setting, not code: change it here if Google retires it or moves it off the free tier.
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 SITE_ORIGIN = "https://411332032-ops.github.io/Train-Employees"
 ALLOWED_ORIGIN = "https://411332032-ops.github.io,http://localhost:8080"
 

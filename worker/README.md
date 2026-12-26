@@ -12,7 +12,7 @@
 
 1. **註冊 Cloudflare 帳號**（免費方案即可）：https://dash.cloudflare.com/sign-up
 2. **申請 Gemini API key**：到 Google AI Studio（https://aistudio.google.com/apikey）用 Google 帳號建立 key。**不要把 key 貼到對話、程式碼或任何會 commit 的檔案裡。**
-3. **確認模型還能用**：`wrangler.toml` 的 `GEMINI_MODEL` 預設是 `gemini-2.5-flash`。到 AI Studio 的模型清單和 https://ai.google.dev/gemini-api/docs/rate-limits 確認它目前還在免費額度內；如果已經下架或不再免費，改成當時免費的 Flash 系列模型名稱即可，不用改程式。
+3. **確認模型還能用**：`wrangler.toml` 的 `GEMINI_MODEL` 目前是 `gemini-3.5-flash-lite`（2026-12-27 用真的金鑰試過可以用）。`gemini-2.5-flash` 對新用戶已經下架，會回 404。模型名稱常常換，如果之後又下架或不再免費，到 AI Studio 的模型清單和 https://ai.google.dev/gemini-api/docs/rate-limits 找目前免費的 Flash 系列模型，改這個設定值即可，不用改程式。Gemini 偶爾會回 503「需求量高」，網站會顯示「AI 服務暫時有問題」，重試就好。
 4. **登入 Cloudflare**：
    ```
    npx wrangler login

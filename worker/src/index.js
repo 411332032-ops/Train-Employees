@@ -74,6 +74,8 @@ export async function handle(request, env, fetchFn = fetch) {
   if (checkMessages(body.messages, scenario.rounds, isChat ? 'chat' : 'grade') !== null) {
     return respond(400, { error: 'bad-request' }, origin)
   }
+  // the first line is always the scenario's own opening; refusing anything else stops callers from scripting the customer side
+  if (body.messages[0].text !== scenario.opening) return respond(400, { error: 'bad-request' }, origin)
 
   const model = { apiKey: env.GEMINI_API_KEY, model: env.GEMINI_MODEL }
   try {

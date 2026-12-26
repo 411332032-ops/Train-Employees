@@ -48,3 +48,38 @@ test('maps blockReason, no candidates, SAFETY finish and empty text to blocked',
   assert.equal(await kindOf(async () => ok('')), 'blocked')
   assert.equal(await kindOf(async () => reply(200, {})), 'blocked')
 })
+
+// a fetch that answers from a queue and records how many times it was called
+const queued = answers => {
+  const fn = async () => { fn.calls += 1; return answers.shift() }
+  fn.calls = 0
+  return fn
+}
+const noDelay = { ...args, retryDelayMs: 0 }
+
+test('retries once after a 503 and returns the second answer', async () => {
+  const fetchFn = queued([reply(503), ok('{"a":1}')])
+  assert.equal(await generate(noDelay, fetchFn), '{"a":1}')
+  assert.equal(fetchFn.calls, 2)
+})
+
+test('gives up with a server error after a second 503, having called Gemini exactly twice', async () => {
+  const fetchFn = queued([reply(503), reply(503), ok('never reached')])
+  await assert.rejects(generate(noDelay, fetchFn), e => e instanceof GeminiError && e.kind === 'server')
+  assert.equal(fetchFn.calls, 2)
+})
+
+test('does not retry 429, 500, 403 or a blocked answer: one call each', async () => {
+  for (const first of [reply(429), reply(500), reply(403), reply(200, { promptFeedback: { blockReason: 'SAFETY' } })]) {
+    const fetchFn = queued([first, ok('{}')])
+    await assert.rejects(generate(noDelay, fetchFn), GeminiError)
+    assert.equal(fetchFn.calls, 1, `status ${first.status}`)
+  }
+})
+
+test('waits before the retry (default delay is under a second so a chat reply still fits the 15 s client timeout)', async () => {
+  const times = []
+  const fetchFn = async () => (times.push(Date.now()), times.length === 1 ? reply(503) : ok('{}'))
+  await generate({ ...args, retryDelayMs: 120 }, fetchFn)
+  assert.ok(times[1] - times[0] >= 100, `gap was ${times[1] - times[0]} ms`)
+})

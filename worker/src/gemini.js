@@ -8,21 +8,34 @@ export class GeminiError extends Error {
   }
 }
 
-/** Calls Gemini's generateContent and returns the first candidate's text. Throws GeminiError. */
-export async function generate({ apiKey, model, system, contents }, fetchFn = fetch) {
-  let res
-  try {
-    res = await fetchFn(`${ENDPOINT}/${encodeURIComponent(model)}:generateContent`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents,
-        generationConfig: { responseMimeType: 'application/json' },
-      }),
-    })
-  } catch {
-    throw new GeminiError('server', 'Gemini 無法連線')
+const RETRY_DELAY_MS = 800 // short, so a chat reply still fits the browser's 15 s timeout
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
+
+/**
+ * Calls Gemini's generateContent and returns the first candidate's text. Throws GeminiError.
+ * A 503 ("high demand") is retried once; every other failure is reported straight away.
+ */
+export async function generate({ apiKey, model, system, contents, retryDelayMs = RETRY_DELAY_MS }, fetchFn = fetch) {
+  const send = async () => {
+    try {
+      return await fetchFn(`${ENDPOINT}/${encodeURIComponent(model)}:generateContent`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents,
+          generationConfig: { responseMimeType: 'application/json' },
+        }),
+      })
+    } catch {
+      throw new GeminiError('server', 'Gemini 無法連線')
+    }
+  }
+  let res = await send()
+  if (res.status === 503) {
+    await sleep(retryDelayMs)
+    res = await send()
   }
   if (res.status === 429) throw new GeminiError('busy', 'Gemini 額度用完或被限流')
   if (!res.ok) throw new GeminiError('server', `Gemini 回傳 ${res.status}`)

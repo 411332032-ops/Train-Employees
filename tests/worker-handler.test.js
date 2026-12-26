@@ -178,3 +178,10 @@ test('grade whose first line is not the scenario opening returns 400 and never c
   assert.equal(res.status, 400)
   assert.equal(fetchFn.geminiCalls(), 0)
 })
+
+test('a Gemini 503 followed by a good answer is invisible to the user: /chat returns 200 after two Gemini calls', async () => {
+  const fetchFn = makeFetch([geminiStatus(503), gemini('{"reply":"好吧","mood":"neutral"}')])
+  const res = await handle(post('/chat', chatBody()), ENV, fetchFn)
+  assert.equal(res.status, 200)
+  assert.equal(fetchFn.geminiCalls(), 2)
+})

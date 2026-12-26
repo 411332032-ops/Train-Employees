@@ -111,3 +111,10 @@ for (const entry of scripted) {
     assert.deepEqual([...depths], [4])
   })
 }
+
+test('m-ai-complaint goal asks for the manager only when the SOP does (compensation or the customer asks)', () => {
+  const entry = aiScenarios.find(s => s.id === 'm-ai-complaint')
+  const goal = load(entry).goal
+  assert.ok(goal.includes('才請店長出面'), goal)
+  assert.ok(goal.includes('補償') && goal.includes('要求主管'), goal)
+})

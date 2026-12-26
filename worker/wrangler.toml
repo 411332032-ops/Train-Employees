@@ -1,0 +1,18 @@
+name = "train-employees-ai"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# The model is a setting, not code: change it here if Google retires it or moves it off the free tier.
+GEMINI_MODEL = "gemini-2.5-flash"
+SITE_ORIGIN = "https://411332032-ops.github.io/Train-Employees"
+ALLOWED_ORIGIN = "https://411332032-ops.github.io,http://localhost:8080"
+
+# Per-IP limit: 20 requests per 60 seconds (a 5-round session uses 6). Needs wrangler 4.36.0 or later.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 20
+  period = 60

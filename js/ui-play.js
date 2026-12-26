@@ -144,6 +144,10 @@ async function start() {
   if (item.error) return showNotice(`這個情境檔有問題：${item.error}`)
   if (!item.scenario) return showNotice('這個情境尚未開放。')
 
+  if (item.scenario.type === 'ai-chat') {
+    const { playChat } = await import('./ui-chat.js')
+    return playChat(root, item.scenario, catalog.sop)
+  }
   play(item.scenario, catalog.sop)
 }
 

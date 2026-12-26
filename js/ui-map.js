@@ -28,6 +28,7 @@ function renderCard(item, index) {
   const tags = el('div', 'card__meta')
   tags.append(el('span', 'card__level', `第 ${index + 1} 關`))
   if (meta.tag) tags.append(el('span', 'card__tag', meta.tag))
+  if (meta.type === 'ai-chat') tags.append(el('span', 'card__tag card__tag--ai', 'AI'))
   card.append(tags)
 
   const badge = el('div', 'card__icon')

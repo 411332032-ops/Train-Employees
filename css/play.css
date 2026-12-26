@@ -168,3 +168,19 @@
 .voice__status--warn { color: var(--bad-text); }
 .voice__status--ok { color: var(--good-text); }
 .voice__actions { display: flex; gap: 10px; justify-content: center; }
+
+/* AI 對話關卡 */
+.chat-round { margin: 0 0 10px; color: var(--muted); font-size: 0.9rem; font-weight: 700; }
+.chat-log { display: grid; gap: 10px; margin: 0 0 14px; padding: 0 4px 0 0; list-style: none; max-height: 340px; overflow-y: auto; }
+.chat-line { padding: 10px 14px; background: var(--sunken); border-radius: var(--radius-sm); max-width: 88%; }
+.chat-line--user { justify-self: end; background: var(--accent-soft); border: 1px solid var(--accent-line); }
+.chat-line__who { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+.chat-line p { margin: 2px 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.chat-status:empty { display: none; }
+.chat-form { display: grid; gap: 10px; }
+.chat-input {
+  width: 100%; box-sizing: border-box; padding: 10px 12px; font: inherit; color: var(--ink);
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); resize: vertical;
+}
+.chat-input:disabled { opacity: 0.6; }
+.chat-form .btn { justify-self: end; }

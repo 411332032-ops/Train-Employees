@@ -71,3 +71,5 @@ a.card:hover .card__cta { background: var(--accent-dark); }
 .card--disabled { filter: grayscale(0.6); opacity: 0.65; }
 .card--error { border-color: var(--bad-line); }
 .card--error .card__status { color: var(--bad-text); }
+
+.card__tag--ai { color: var(--accent-deep); background: var(--accent-soft); border: 1px solid var(--accent-line); }

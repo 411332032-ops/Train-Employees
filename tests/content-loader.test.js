@@ -61,11 +61,30 @@ test('sop references are checked against the manifest sop list', async () => {
   assert.ok((await loadCatalog(fetchFn)).items[0].error.includes('not-listed'))
 })
 
-test('ai-chat entries are not fetched and carry no error', async () => {
-  const fetchFn = fakeFetch({ 'content/manifest.json': manifest([meta('e-ai', 'ai-chat')]) })
+const aiScenario = (id, extra = {}) => ({
+  id, type: 'ai-chat', title: 't', icon: 'i', tag: 'g',
+  customer: { name: 'n', mood: 'neutral' },
+  persona: 'p', goal: 'g', opening: 'o', rounds: 5, sop: ['allergen-check'], ...extra,
+})
+
+test('ai-chat entries are fetched and validated like script entries', async () => {
+  const fetchFn = fakeFetch({
+    'content/manifest.json': manifest([meta('e-ai', 'ai-chat')]),
+    'content/scenarios/e-ai.json': JSON.stringify(aiScenario('e-ai')),
+  })
+  const { items } = await loadCatalog(fetchFn)
+  assert.equal(items[0].scenario.id, 'e-ai')
+  assert.equal(items[0].error, null)
+})
+
+test('an invalid ai-chat entry reports an error and no scenario', async () => {
+  const fetchFn = fakeFetch({
+    'content/manifest.json': manifest([meta('e-ai', 'ai-chat')]),
+    'content/scenarios/e-ai.json': JSON.stringify(aiScenario('e-ai', { rounds: 1 })),
+  })
   const { items } = await loadCatalog(fetchFn)
   assert.equal(items[0].scenario, null)
-  assert.equal(items[0].error, null)
+  assert.ok(items[0].error.includes('rounds'))
 })
 
 test('unavailable or malformed manifest throws manifest-unavailable', async () => {

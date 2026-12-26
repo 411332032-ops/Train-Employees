@@ -15,7 +15,7 @@ export function validateScenario(scenario, sopIds) {
   for (const key of ['id', 'title', 'icon', 'tag']) {
     if (!isText(scenario[key])) errors.push(`缺少或無效的欄位 ${key}`)
   }
-  if (scenario.type === 'ai-chat') return errors
+  if (scenario.type === 'ai-chat') return [...errors, ...validateAiChat(scenario, sopIds ?? [])]
 
   if (!isObject(scenario.customer) || !isText(scenario.customer.name)) {
     errors.push('缺少或無效的欄位 customer.name')
@@ -35,6 +35,30 @@ export function validateScenario(scenario, sopIds) {
     errors.push(...validateNode(nodeId, node, scenario.nodes, sopIds ?? []))
   }
   if (!errors.length) errors.push(...findCycles(scenario))
+  return errors
+}
+
+function validateAiChat(scenario, sopIds) {
+  const errors = []
+  if (!isObject(scenario.customer) || !isText(scenario.customer.name)) {
+    errors.push('缺少或無效的欄位 customer.name')
+  }
+  if (!isObject(scenario.customer) || !MOODS.includes(scenario.customer.mood)) {
+    errors.push(`customer.mood 必須是 ${MOODS.join('、')} 之一`)
+  }
+  for (const key of ['persona', 'goal', 'opening']) {
+    if (!isText(scenario[key])) errors.push(`缺少或無效的欄位 ${key}`)
+  }
+  if (!Number.isInteger(scenario.rounds) || scenario.rounds < 3 || scenario.rounds > 8) {
+    errors.push('rounds 必須是 3 到 8 的整數')
+  }
+  if (!Array.isArray(scenario.sop) || scenario.sop.length === 0) {
+    errors.push('sop 必須是至少一個 SOP id 的陣列')
+  } else {
+    for (const id of scenario.sop) {
+      if (!sopIds.includes(id)) errors.push(`sop 指向不存在的 SOP ${id}`)
+    }
+  }
   return errors
 }
 

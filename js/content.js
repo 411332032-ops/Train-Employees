@@ -19,7 +19,6 @@ async function loadManifest(fetchFn) {
 }
 
 async function loadItem(meta, sopIds, fetchFn) {
-  if (meta.type === 'ai-chat') return { meta, scenario: null, error: null }
   try {
     const scenario = JSON.parse(await fetchText(fetchFn, meta.file))
     const problems = validateScenario(scenario, sopIds)

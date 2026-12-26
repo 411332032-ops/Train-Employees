@@ -74,9 +74,47 @@ test('rejects start pointing to missing node', () => {
   assert.ok(errs(m => (m.start = 'zzz')).length)
 })
 
-test('ai-chat scenarios only need outer fields', () => {
-  const ai = { id: 'x', title: 't', icon: '🤖', tag: 'g', type: 'ai-chat' }
-  assert.deepEqual(validateScenario(ai, []), [])
+function validAi() {
+  return {
+    id: 'm-ai', type: 'ai-chat', title: 't', icon: '🤖', tag: 'AI 對話',
+    customer: { name: '張大哥', mood: 'worried' },
+    persona: '你是張大哥', goal: '練習道歉', opening: '怎麼等這麼久？',
+    rounds: 5, sop: ['allergen-check'],
+  }
+}
+
+function aiErrs(mutate) {
+  const m = validAi()
+  mutate(m)
+  return validateScenario(m, SOP)
+}
+
+test('ai-chat scenarios are validated', () => {
+  assert.deepEqual(validateScenario(validAi(), SOP), [])
+})
+
+test('ai-chat rejects rounds outside 3..8 or not an integer', () => {
+  for (const rounds of [2, 9, 5.5, '5']) {
+    assert.ok(aiErrs(m => (m.rounds = rounds)).some(e => e.includes('rounds')), String(rounds))
+  }
+  for (const rounds of [3, 8]) assert.deepEqual(aiErrs(m => (m.rounds = rounds)), [])
+})
+
+test('ai-chat rejects an unknown customer mood and a missing customer name', () => {
+  assert.ok(aiErrs(m => (m.customer.mood = 'sad')).some(e => e.includes('mood')))
+  assert.ok(aiErrs(m => delete m.customer.name).some(e => e.includes('customer.name')))
+})
+
+test('ai-chat requires persona, goal and opening', () => {
+  for (const key of ['persona', 'goal', 'opening']) {
+    assert.ok(aiErrs(m => delete m[key]).some(e => e.includes(key)), key)
+  }
+})
+
+test('ai-chat requires a non-empty sop list of known ids', () => {
+  assert.ok(aiErrs(m => (m.sop = [])).some(e => e.includes('sop')))
+  assert.ok(aiErrs(m => delete m.sop).some(e => e.includes('sop')))
+  assert.ok(aiErrs(m => (m.sop = ['nope'])).some(e => e.includes('nope')))
 })
 
 test('non-object input returns errors instead of throwing', () => {

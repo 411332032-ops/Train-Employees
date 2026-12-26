@@ -46,7 +46,12 @@ test('valid content produces a sorted manifest with titles', () => {
 
 test('ai-chat scenarios are listed with type ai-chat', () => {
   const root = makeRoot({
-    'content/scenarios/e-ai.json': json({ id: 'e-ai', title: 'AI', icon: '🤖', tag: 't', type: 'ai-chat' }),
+    'content/sop/allergen-check.md': sop,
+    'content/scenarios/e-ai.json': json({
+      id: 'e-ai', title: 'AI', icon: '🤖', tag: 't', type: 'ai-chat',
+      customer: { name: '張大哥', mood: 'worried' },
+      persona: 'p', goal: 'g', opening: 'o', rounds: 5, sop: ['allergen-check'],
+    }),
   })
   const { manifest, errors } = buildManifest(root)
   assert.deepEqual(errors, [])

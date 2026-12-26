@@ -42,6 +42,8 @@ npm test                 # 執行自動測試
 ```
 index.html / play.html / result.html   關卡地圖、演練、結算
 js/engine.js     對話引擎：計分、星級、重播（不碰畫面，有自動測試）
+js/chat-*.js     AI 關卡：對話狀態、規則、呼叫 Worker（不碰畫面，有自動測試）
+worker/          Cloudflare Worker：保管金鑰、呼叫 Gemini（見 worker/README.md）
 js/validate.js   情境檔驗證（建置與瀏覽器共用）
 js/content.js    瀏覽器端載入 manifest、情境與 SOP
 js/storage.js    最佳星級（localStorage）
@@ -51,8 +53,20 @@ docs/superpowers/  設計規格與實作計畫
 
 進度只存在使用者自己的瀏覽器（`localStorage`），換裝置或無痕視窗不會保留；讀不到時網站照常運作，只是不顯示星級紀錄。
 
+## AI 對話關卡
+
+地圖最後兩關（`m-ai-complaint`、`n-ai-conflict`）是 AI 角色扮演：AI 扮演顧客或同事，你打字自由回答 5 回合，結束後 AI 依該情境的 SOP 給三項分數、星級、優點與待改進。
+
+- AI 金鑰不能放在網頁裡，所以要另外部署一個 Cloudflare Worker 當代理（用 Gemini 免費額度），步驟在 [`worker/README.md`](worker/README.md)。`js/config.js` 的 `WORKER_URL` 為空時，AI 關卡會顯示「AI 功能尚未設定」，其他關卡不受影響。
+- 免費額度用完時會顯示忙碌訊息；AI 結算結果只保留在這一次瀏覽（`sessionStorage`），重新整理後要重玩。
+- 不用金鑰也能試畫面：`npm run mock:worker` 會啟動假的 Worker（說明在 `worker/README.md`）。
+- AI 情境檔是 `content/scenarios/<id>.json`，`"type": "ai-chat"`，欄位有 `customer`、`persona`、`goal`、`opening`、`rounds`（3 到 8）、`sop`；建置腳本會一樣檢查。新增或修改 AI 情境要先部署網站，Worker 才讀得到新內容。
+- 檔名排序決定關卡順序，所以 AI 關卡的 id 用 `m`、`n` 開頭，排在選項式關卡後面。
+
 ## 之後可以加
+
+- 把其餘情境也做成 AI 版。
+- AI 關卡的語音輸入。
 
 - 讓音量表現計入分數與結算頁（目前音量練習只是提示，不影響分數）。
 - Lottie 或 GIF 角色動畫（只需替換 `mood` 對應的素材）。
-- 真 AI 顧客對話關卡（`"type": "ai-chat"`，需要後端代理保管 API key）。

@@ -1,3 +1,5 @@
 content/manifest.json
 node_modules/
 .superpowers/
+.dev.vars
+worker/.wrangler/

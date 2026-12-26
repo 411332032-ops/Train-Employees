@@ -1,7 +1,7 @@
 import { loadSop } from './content.js'
 import { moodFace } from './icons.js'
 import { MAX_MESSAGE_CHARS } from './chat-rules.js'
-import { createChat, userTurns, canSend, beginSend, receiveReply, failSend, isComplete } from './chat-session.js'
+import { createChat, userTurns, canSend, beginSend, receiveReply, failSend, isComplete, isSendKey } from './chat-session.js'
 import { requestChat, requestGrade, describeError, isConfigured, ChatApiError } from './chat-api.js'
 import { saveAiResult } from './ai-result.js'
 
@@ -171,8 +171,7 @@ export function playChat(root, scenario, sopList) {
   ui.send.addEventListener('click', onSend)
   ui.input.addEventListener('input', paint)
   ui.input.addEventListener('keydown', e => {
-    // Enter sends, Shift+Enter breaks the line; never send while an IME is composing Chinese
-    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+    if (isSendKey(e)) {
       e.preventDefault()
       onSend()
     }

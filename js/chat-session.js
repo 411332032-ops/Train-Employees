@@ -39,3 +39,7 @@ export function failSend(chat) {
 }
 
 export const isComplete = chat => !chat.pending && userTurns(chat) === chat.rounds && lastRole(chat) === 'customer'
+
+// Enter sends, Shift+Enter breaks the line. Never send while an IME is composing Chinese:
+// Safari reports isComposing=false on the Enter that confirms a character, but keyCode is 229.
+export const isSendKey = e => e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229

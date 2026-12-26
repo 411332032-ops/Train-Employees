@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { createChat, userTurns, canSend, beginSend, receiveReply, failSend, isComplete } from '../js/chat-session.js'
+import { createChat, userTurns, canSend, beginSend, receiveReply, failSend, isComplete, isSendKey } from '../js/chat-session.js'
 
 const scenario = { customer: { name: '張大哥', mood: 'worried' }, opening: '怎麼等這麼久？', rounds: 2 }
 
@@ -69,4 +69,13 @@ test('the helpers do not mutate the chat they are given', () => {
   beginSend(chat, 'a')
   assert.equal(chat.messages.length, 1)
   assert.equal(chat.pending, false)
+})
+
+test('isSendKey: plain Enter sends; Shift+Enter, IME composition (including Safari keyCode 229) and other keys do not', () => {
+  const key = extra => ({ key: 'Enter', shiftKey: false, isComposing: false, keyCode: 13, ...extra })
+  assert.equal(isSendKey(key()), true)
+  assert.equal(isSendKey(key({ shiftKey: true })), false)
+  assert.equal(isSendKey(key({ isComposing: true })), false)
+  assert.equal(isSendKey(key({ keyCode: 229 })), false) // Safari reports isComposing=false on the Enter that confirms a character
+  assert.equal(isSendKey(key({ key: 'a', keyCode: 65 })), false)
 })

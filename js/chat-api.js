@@ -1,6 +1,7 @@
 import { WORKER_URL } from './config.js'
 
-const TIMEOUT_MS = 15000
+const CHAT_TIMEOUT_MS = 15000
+const GRADE_TIMEOUT_MS = 40000 // grading may make two sequential Gemini calls
 
 export class ChatApiError extends Error {
   constructor(kind) {
@@ -20,7 +21,7 @@ const isGrade = data =>
   isScore(data.satisfaction) && isScore(data.professional) && isScore(data.friendly) &&
   isStringList(data.strengths) && isStringList(data.improvements) && isStringList(data.sop)
 
-async function post(path, body, check, { baseUrl = WORKER_URL, fetchFn = fetch, timeoutMs = TIMEOUT_MS } = {}) {
+async function post(path, body, check, { baseUrl = WORKER_URL, fetchFn = fetch, timeoutMs } = {}) {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
   try {
@@ -51,8 +52,10 @@ async function post(path, body, check, { baseUrl = WORKER_URL, fetchFn = fetch, 
   }
 }
 
-export const requestChat = (scenarioId, messages, opts) => post('/chat', { scenarioId, messages }, isChatReply, opts)
-export const requestGrade = (scenarioId, messages, opts) => post('/grade', { scenarioId, messages }, isGrade, opts)
+export const requestChat = (scenarioId, messages, opts) =>
+  post('/chat', { scenarioId, messages }, isChatReply, { timeoutMs: CHAT_TIMEOUT_MS, ...opts })
+export const requestGrade = (scenarioId, messages, opts) =>
+  post('/grade', { scenarioId, messages }, isGrade, { timeoutMs: GRADE_TIMEOUT_MS, ...opts })
 
 const TEXT = {
   network: '網路好像不穩，對話已保留，請再試一次。',

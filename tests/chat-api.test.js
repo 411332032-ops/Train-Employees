@@ -1,4 +1,4 @@
-import { test } from 'node:test'
+import { test, mock } from 'node:test'
 import assert from 'node:assert/strict'
 import { requestChat, requestGrade, describeError, isConfigured, ChatApiError } from '../js/chat-api.js'
 
@@ -69,4 +69,26 @@ test('describeError offers the map after two consecutive failures, and always fo
 test('isConfigured is false for an empty worker URL and true for a real one', () => {
   assert.equal(isConfigured(''), false)
   assert.equal(isConfigured('https://x.workers.dev'), true)
+})
+
+test('requestGrade waits longer than requestChat before giving up (grading may need two Gemini calls)', async () => {
+  mock.timers.enable({ apis: ['setTimeout'] })
+  try {
+    const hang = (url, init) => new Promise((resolve, reject) => {
+      init.signal.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')))
+    })
+    const state = { chat: 'pending', grade: 'pending' }
+    requestChat('id', messages, { baseUrl: BASE, fetchFn: hang }).catch(e => { state.chat = e.kind })
+    requestGrade('id', messages, { baseUrl: BASE, fetchFn: hang }).catch(e => { state.grade = e.kind })
+    const flush = () => new Promise(resolve => setImmediate(resolve))
+    mock.timers.tick(15000)
+    await flush()
+    assert.equal(state.chat, 'network')
+    assert.equal(state.grade, 'pending')
+    mock.timers.tick(25000)
+    await flush()
+    assert.equal(state.grade, 'network')
+  } finally {
+    mock.timers.reset()
+  }
 })

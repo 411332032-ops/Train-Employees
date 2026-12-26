@@ -3,3 +3,8 @@ node_modules/
 .superpowers/
 .dev.vars
 worker/.wrangler/
+
+# Agent skills installed by `npx skills add` (not part of the site)
+.agents/
+.claude/
+skills-lock.json

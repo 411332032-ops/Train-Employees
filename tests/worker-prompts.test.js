@@ -54,3 +54,15 @@ test('grade contents is a single user turn containing the whole transcript', () 
   assert.ok(text.includes('新人：非常抱歉，我去確認。'))
   assert.ok(text.includes('顧客：好吧，快一點。'))
 })
+
+test('grade prompt gives the coach the scenario background and says it is not trainee behaviour', () => {
+  const { system } = buildGradeRequest(scenario, sopTexts, messages)
+  assert.ok(system.includes(scenario.persona))
+  assert.ok(system.includes('不是新人的行為'))
+})
+
+test('grade prompt makes feedback about the trainee only and consistent with the goal and SOP', () => {
+  const { system } = buildGradeRequest(scenario, sopTexts, messages)
+  assert.ok(system.includes('只評論新人'))
+  assert.ok(system.includes('不能列為缺點'))
+})
